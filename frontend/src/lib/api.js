@@ -36,6 +36,20 @@ export async function notarizeFile(file, { token, label } = {}) {
  * Verify: only the hash is sent. Callers hash files locally first (see lib/hash.js) —
  * there is intentionally no "verify by file upload" API.
  */
+/**
+ * Fingerprint-only notarization: only the hash (computed in the browser) is sent. The file
+ * is never uploaded, so any size works and there is no stored copy to download later.
+ * `filename` is private metadata for the owner's history and certificate; `label` is public.
+ */
+export async function notarizeHash({ documentHash, label, filename, sizeBytes, contentType }, token) {
+  const res = await fetch(`${API_BASE_URL}/api/documents/notarize-hash`, {
+    method: "POST",
+    headers: { ...authHeaders(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ documentHash, label: label || undefined, filename, sizeBytes, contentType: contentType || undefined }),
+  });
+  return handleResponse(res);
+}
+
 export async function verifyHash(hash) {
   const res = await fetch(`${API_BASE_URL}/api/documents/verify/${encodeURIComponent(hash)}`);
   return handleResponse(res);

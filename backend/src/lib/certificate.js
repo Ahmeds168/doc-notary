@@ -58,6 +58,7 @@ function fitMonoSize(text, width, max = 11, min = 6) {
  * @param {number} c.blockTimestamp    unix seconds
  * @param {string} [c.label]           public on-chain label
  * @param {string} [c.originalFilename] private — owner's certificate only
+ * @param {boolean} [c.fingerprintOnly] no copy was stored: the owner keeps the original
  * @param {{name: string, isTestnet: boolean}} c.network
  * @param {string} c.contractAddress
  * @param {string} c.verifyUrl         public verify page for this hash
@@ -138,6 +139,11 @@ export async function renderCertificate(c) {
   });
   if (c.originalFilename) {
     field("Original filename", c.originalFilename, { note: "Private: shown only on your own certificate, never on-chain." });
+  }
+  if (c.fingerprintOnly) {
+    field("Original file", "Kept by the owner (fingerprint only)", {
+      note: "Doc Notary never received this file. Keep the original: it is the only copy that matches the fingerprint.",
+    });
   }
   if (c.label) field("Public on-chain label", c.label);
   field("Network", c.network.name);

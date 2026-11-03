@@ -18,7 +18,7 @@ export function TermsPage() {
       <h2>1. The service</h2>
       <p>When you notarize a file with Doc Notary:</p>
       <ul>
-        <li>your file is uploaded and stored privately, so that you can download it and a PDF certificate later;</li>
+        <li>your file is uploaded and stored privately, so that you can download it and a PDF certificate later — unless you choose "fingerprint only", in which case only its hash is sent and you are responsible for keeping the original;</li>
         <li>
           its SHA-256 fingerprint (a "hash") is recorded on a public blockchain, together with the time of the block
           and, only if you choose to enter one, a short public label;

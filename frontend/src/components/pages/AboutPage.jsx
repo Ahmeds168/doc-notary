@@ -18,7 +18,7 @@ export function AboutPage() {
         Doc Notary records a file's SHA-256 fingerprint, together with a timestamp, on a public blockchain. Anyone can
         later check a copy of the file in their own browser: if it produces the same fingerprint, it is byte-for-byte
         identical to what was recorded, and it existed no later than the recorded time. The file itself is never put
-        on the blockchain; your original is stored privately so you can download it and a PDF certificate later.
+        on the blockchain. Your original is stored privately so you can download it and a PDF certificate later — or, if you choose "fingerprint only", it never leaves your device at all.
       </p>
 
       <h2>Who it's for</h2>

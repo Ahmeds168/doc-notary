@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Dropzone } from "./Dropzone.jsx";
 import { Seal } from "./Seal.jsx";
 import { HashChip } from "./HashChip.jsx";
-import { notarizeFile, getOperation } from "../lib/api.js";
+import { notarizeFile, notarizeHash, getOperation } from "../lib/api.js";
 import { sha256Hex, truncateHash, formatTimestamp } from "../lib/hash.js";
 import { CertificateButton } from "./CertificateButton.jsx";
 import { useNetwork, explorerTxUrl } from "../lib/useNetwork.js";
@@ -25,6 +25,9 @@ export function NotarizePanel({ session, account, onNotarized }) {
   const [error, setError] = useState(null);
   const [useLabel, setUseLabel] = useState(false);
   const [label, setLabel] = useState("");
+  // Fingerprint only: hash in the browser, record just the hash, never upload the file.
+  const [fingerprintOnly, setFingerprintOnly] = useState(false);
+  const [hashProgress, setHashProgress] = useState(null);
   const pollRef = useRef(null);
 
   const token = session?.access_token;
@@ -35,22 +38,24 @@ export function NotarizePanel({ session, account, onNotarized }) {
 
   useEffect(() => () => clearTimeout(pollRef.current), []);
 
+  const tooBigToUpload = Boolean(ent && file && file.size > ent.maxFileSizeBytes);
+
   const handleFile = async (selected) => {
     setFile(selected);
     setResult(null);
     setError(null);
-    if (ent && selected.size > ent.maxFileSizeBytes) {
-      setPreviewHash(null);
-      setError(`This file is larger than your plan's ${formatMb(ent.maxFileSizeBytes)} limit.`);
-      setStatus("error");
-      return;
-    }
+    setPreviewHash(null);
+    // Too big to upload? Fingerprint-only still works for any size, so switch to it.
+    if (ent && selected.size > ent.maxFileSizeBytes) setFingerprintOnly(true);
     setStatus("hashing");
+    setHashProgress(0);
     try {
-      const hash = await sha256Hex(selected);
+      const hash = await sha256Hex(selected, setHashProgress);
       setPreviewHash(hash);
+      setHashProgress(null);
       setStatus("idle");
     } catch {
+      setHashProgress(null);
       setError("Couldn't read that file in the browser. Try a different one.");
       setStatus("error");
     }
@@ -88,7 +93,13 @@ export function NotarizePanel({ session, account, onNotarized }) {
     setStatus("submitting");
     setError(null);
     try {
-      const data = await notarizeFile(file, { token, label: useLabel ? label.trim() : "" });
+      const publicLabel = useLabel ? label.trim() : "";
+      const data = fingerprintOnly
+        ? await notarizeHash(
+            { documentHash: previewHash, label: publicLabel, filename: file.name, sizeBytes: file.size, contentType: file.type },
+            token
+          )
+        : await notarizeFile(file, { token, label: publicLabel });
       settle(data);
       if (data.outcome === "pending" || data.outcome === "uncertain") poll(data.operationId);
     } catch (err) {
@@ -116,6 +127,8 @@ export function NotarizePanel({ session, account, onNotarized }) {
     setStatus("idle");
     setUseLabel(false);
     setLabel("");
+    setFingerprintOnly(false);
+    setHashProgress(null);
   };
 
   const busy = status === "submitting" || status === "hashing" || status === "pending";
@@ -138,11 +151,33 @@ export function NotarizePanel({ session, account, onNotarized }) {
           hint="Any file type — contracts, invoices, source archives, media"
         />
 
-        <div className="panel__notice">
-          <strong>What happens when you notarize:</strong> your file is <em>uploaded</em> and stored
-          privately (only you can download it). Only its SHA-256 fingerprint is published on the
-          public Sepolia blockchain — not the file, and not its name.
-        </div>
+        <label className="panel__checkbox">
+          <input
+            type="checkbox"
+            checked={fingerprintOnly}
+            disabled={busy || tooBigToUpload}
+            onChange={(e) => setFingerprintOnly(e.target.checked)}
+          />
+          <span>Record fingerprint only (file stays on your device)</span>
+        </label>
+
+        {fingerprintOnly ? (
+          <div className="panel__notice">
+            <strong>Fingerprint only:</strong> your file is <em>not uploaded</em>. Its SHA-256 fingerprint is
+            computed here in your browser and only that is published on the public Sepolia blockchain. Any file
+            size works. <strong>Keep the original safe</strong>: Doc Notary has no copy, and only a byte-for-byte
+            identical file will match the proof.
+            {tooBigToUpload && (
+              <> This file is over your plan's {formatMb(ent.maxFileSizeBytes)} upload limit, so fingerprint-only is the way to record it.</>
+            )}
+          </div>
+        ) : (
+          <div className="panel__notice">
+            <strong>What happens when you notarize:</strong> your file is <em>uploaded</em> and stored
+            privately (only you can download it). Only its SHA-256 fingerprint is published on the
+            public Sepolia blockchain — not the file, and not its name.
+          </div>
+        )}
 
         <label className="panel__checkbox">
           <input type="checkbox" checked={useLabel} disabled={busy} onChange={(e) => setUseLabel(e.target.checked)} />
@@ -165,6 +200,10 @@ export function NotarizePanel({ session, account, onNotarized }) {
           </div>
         )}
 
+        {hashProgress != null && hashProgress < 1 && file?.size > 128 * 1024 * 1024 && (
+          <p className="panel__muted">Computing fingerprint… {Math.round(hashProgress * 100)}%</p>
+        )}
+
         {previewHash && status !== "done" && (
           <div className="panel__hash-preview">
             <span className="panel__hash-label">SHA-256</span>
@@ -178,13 +217,15 @@ export function NotarizePanel({ session, account, onNotarized }) {
           <button
             className="panel__submit"
             onClick={handleNotarize}
-            disabled={!file || !previewHash || busy || labelInvalid || quotaReached}
+            disabled={!file || !previewHash || busy || labelInvalid || quotaReached || (tooBigToUpload && !fingerprintOnly)}
           >
             {status === "submitting"
               ? "Stamping onto Sepolia…"
               : quotaReached
                 ? "Monthly limit reached"
-                : "Upload & notarize this document"}
+                : fingerprintOnly
+                  ? "Record this file's fingerprint"
+                  : "Upload & notarize this document"}
           </button>
         )}
 
@@ -226,6 +267,11 @@ export function NotarizePanel({ session, account, onNotarized }) {
             )}
             {result?.metadataStatus === "pending" && (
               <p className="panel__muted">Sealed on-chain. Your history entry will appear shortly.</p>
+            )}
+            {status === "done" && fingerprintOnly && (
+              <p className="panel__muted">
+                Keep your original file unchanged: Doc Notary didn't store a copy, and the proof only matches those exact bytes.
+              </p>
             )}
             {status === "done" && result?.documentHash && (
               <CertificateButton hash={result.documentHash} token={token} className="panel__reset" />

@@ -90,3 +90,12 @@
   gap: 6px;
   align-items: flex-start;
 }
+
+.ledger__note {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  color: var(--bone-500);
+  border: 1px dashed var(--ink-line);
+  border-radius: var(--radius-sm);
+}

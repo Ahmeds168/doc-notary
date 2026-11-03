@@ -64,6 +64,7 @@ export function createCertificateService({ store, chain, config, log, render = r
         blockTimestamp: Number(doc?.block_timestamp ?? op.block_timestamp),
         label: doc?.label ?? op?.label ?? "",
         originalFilename: doc?.original_filename ?? op?.original_filename ?? null,
+        fingerprintOnly: !(doc?.storage_key ?? op?.storage_key),
         network: { name: config.network.name, isTestnet: config.network.isTestnet },
         contractAddress: config.chain.contractAddress,
         verifyUrl: `${config.publicAppUrl}/verify/${documentHash}`,

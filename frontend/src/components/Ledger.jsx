@@ -81,9 +81,15 @@ export function Ledger({ session, account, refreshKey }) {
                 </td>
                 <td className="ledger__time">{formatTimestamp(doc.timestamp)}</td>
                 <td className="ledger__actions">
-                  <button type="button" className="ledger__download" onClick={() => download(doc.documentHash)}>
-                    Download
-                  </button>
+                  {doc.stored === false ? (
+                    <span className="ledger__note" title="Only the fingerprint was recorded; the file stayed on your device.">
+                      Fingerprint only
+                    </span>
+                  ) : (
+                    <button type="button" className="ledger__download" onClick={() => download(doc.documentHash)}>
+                      Download
+                    </button>
+                  )}
                   <CertificateButton hash={doc.documentHash} token={token} className="ledger__download" label="Certificate" />
                 </td>
               </tr>

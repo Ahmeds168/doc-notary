@@ -243,8 +243,13 @@ export function createNotarizationService({ store, chain, storage, config, log, 
     return { used };
   }
 
-  async function notarize({ user, entitlements, file, label }) {
-    const documentHash = hashBuffer(file.buffer);
+  /**
+   * `file.buffer` set: the file is stored privately in R2 and hashed here.
+   * `fingerprintOnly`: only `documentHash` (computed in the user's browser) is recorded;
+   * no file is uploaded or stored, so there is nothing to download later.
+   */
+  async function notarize({ user, entitlements, file, label, fingerprintOnly = false, documentHash: givenHash }) {
+    const documentHash = fingerprintOnly ? givenHash : hashBuffer(file.buffer);
 
     const existing = await db(() => store.getActiveOperationByHash(documentHash));
     if (existing) return resumeExisting(existing, user);
@@ -269,7 +274,7 @@ export function createNotarizationService({ store, chain, storage, config, log, 
         maxInFlight: config.relayer.maxInFlightPerUser,
         reservedCostWei: config.relayer.maxTxCostWei,
         dailyBudgetWei: config.relayer.dailyBudgetWei,
-        storageKey: keyForHash(documentHash),
+        storageKey: fingerprintOnly ? null : keyForHash(documentHash),
         originalFilename: file.originalFilename,
         label,
         fileSizeBytes: file.size,
@@ -293,7 +298,7 @@ export function createNotarizationService({ store, chain, storage, config, log, 
     let op = reservation.operation;
 
     // 1. Store the original privately (content-addressed: identical bytes => identical key).
-    try {
+    if (!fingerprintOnly) try {
       let created = false;
       if (!(await storage.exists(op.storage_key))) {
         await storage.put(op.storage_key, file.buffer, file.contentType);

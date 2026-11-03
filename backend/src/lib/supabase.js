@@ -123,7 +123,7 @@ export function createStore(supabase) {
     async listDocumentsForUser(userId, { limit, offset }) {
       const { data, error, count } = await supabase
         .from("documents")
-        .select("document_hash, label, original_filename, tx_hash, block_timestamp, file_size_bytes, content_type, created_at", {
+        .select("document_hash, label, original_filename, tx_hash, block_timestamp, file_size_bytes, content_type, storage_key, created_at", {
           count: "exact",
         })
         .eq("user_id", userId)

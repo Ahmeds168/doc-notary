@@ -99,6 +99,45 @@ export function createDocumentsRouter({ config, store, chain, storage, auth, ent
     }
   );
 
+  /**
+   * POST /api/documents/notarize-hash   (auth required)
+   * JSON: { documentHash, label?, filename?, sizeBytes?, contentType? }
+   * Fingerprint-only: the browser hashes the file and only the hash is recorded. Nothing is
+   * uploaded or stored, so any file size works and there is no original to download later.
+   * Same quotas, idempotency and responses as /notarize.
+   */
+  router.post("/notarize-hash", notarizeIpLimiter, authed, notarizeUserLimiter, loadEntitlements, preflight, async (req, res, next) => {
+    try {
+      const documentHash = normalizeHash(req.body?.documentHash);
+      if (!documentHash) throw new HttpError(400, "INVALID_HASH", "documentHash must be a 0x-prefixed SHA-256 hex string.");
+      const label = parseLabel(req.body?.label);
+      if (!label.ok) throw new HttpError(400, "INVALID_LABEL", "Label must be at most 64 printable characters.");
+      const size = Number(req.body?.sizeBytes);
+      const contentType = String(req.body?.contentType ?? "");
+
+      const op = await notarization.notarize({
+        user: req.user,
+        entitlements: req.entitlements,
+        label: label.value,
+        fingerprintOnly: true,
+        documentHash,
+        file: {
+          size: Number.isSafeInteger(size) && size >= 0 ? size : null,
+          contentType: MIME_RE.test(contentType) ? contentType.slice(0, 255) : null,
+          originalFilename: req.body?.filename ? sanitizeFilename(String(req.body.filename)) : null,
+        },
+      });
+
+      const body = describeOperation(op);
+      if (body.outcome === "failed") {
+        return res.status(502).json({ error: "The notarization transaction failed.", code: "TX_FAILED", ...body });
+      }
+      res.status(body.outcome === "confirmed" ? 201 : 202).json(body);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   /** GET /api/documents/operations/:id — owner-only status polling for pending/uncertain operations. */
   router.get("/operations/:id", authed, async (req, res, next) => {
     try {
@@ -186,6 +225,7 @@ export function createDocumentsRouter({ config, store, chain, storage, auth, ent
           timestamp: Number(d.block_timestamp),
           fileSizeBytes: d.file_size_bytes,
           contentType: d.content_type,
+          stored: Boolean(d.storage_key),
         })),
         total,
         ...page,
@@ -211,6 +251,10 @@ export function createDocumentsRouter({ config, store, chain, storage, auth, ent
       });
       if (!doc || !doc.user_id || doc.user_id !== req.user.id) {
         throw new HttpError(404, "NOT_FOUND", "Document not found.");
+      }
+
+      if (!doc.storage_key) {
+        throw new HttpError(404, "NOT_STORED", "Only this file's fingerprint was recorded, so there's no stored copy to download.");
       }
 
       const expiresIn = config.downloads.signedUrlTtlSeconds;

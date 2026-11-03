@@ -357,6 +357,9 @@ SQL lives in `backend/supabase/`. **Nothing is applied automatically.** Review a
    `authenticated` read-only under RLS). Supabase stopped granting new public tables to these
    roles automatically on 30 October 2026, so any new table needs its own grant lines.
 
+- `migrations/003_funnel_events.sql`: anonymous billing funnel counts.
+- `migrations/004_fingerprint_only.sql`: `documents.storage_key` nullable, for fingerprint-only notarizations.
+
 CI applies these files to an in-memory Postgres (PGlite) with a stub `auth` schema and runs the
 quota, duplicate and budget tests against them. It never touches a real database.
 

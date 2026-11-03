@@ -41,6 +41,7 @@ export function planFeatures(plan) {
   }
   if (plan.historyDashboard) features.push("Notarization history, with downloads of your originals");
   if (plan.support === "email") features.push("Email support");
+  features.push("Fingerprint-only option for files of any size");
   features.push("Unlimited verification");
   return features;
 }

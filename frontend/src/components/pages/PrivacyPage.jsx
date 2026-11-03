@@ -19,7 +19,9 @@ export function PrivacyPage() {
         <li>
           <strong>Files you notarize:</strong> stored privately in Cloudflare R2 so that you can download them and
           generate PDF certificates. Only you can download your files, through short-lived links. If a notarization
-          fails before anything is sent to the blockchain, the uploaded file is removed.
+          fails before anything is sent to the blockchain, the uploaded file is removed. If you choose{" "}
+          <em>fingerprint only</em>, the file is never uploaded: only its hash (and, privately, its name, size and
+          type, for your history and certificate) is sent to us.
         </li>
         <li>
           <strong>File details:</strong> stored in our database (Supabase): the file's SHA-256 hash, its original
