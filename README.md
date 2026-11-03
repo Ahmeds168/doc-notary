@@ -392,7 +392,7 @@ checkout is tied to the signed-in account.
   and re-syncs that customer from the API. The payload itself never grants a plan.
 
 A subscription counts as Standard while it is active (or past due), or after cancellation until
-its paid period ends; refunded or expired subscriptions drop the account to Free. Plans set with
+its paid period ends; refunded or expired subscriptions drop the account to Free. Paid plans set with
 `scripts/set-plan.js` (`plan_source = 'manual'`) are never overwritten by the sync.
 
 Funnel (anonymous, no ids or emails): Vercel Web Analytics custom events `pricing_cta`

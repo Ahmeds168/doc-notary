@@ -9,7 +9,7 @@ import { HttpError } from "../lib/errors.js";
  * checkout is always tied to the signed-in account.
  *
  * Sync runs: right after checkout (forced), on /api/me (throttled per user), and on any
- * verified Kelviq webhook for that customer (forced). Plans set by hand
+ * verified Kelviq webhook for that customer (forced). Paid plans set by hand
  * (plan_source = 'manual', scripts/set-plan.js) are never overwritten.
  */
 
@@ -69,7 +69,9 @@ export function createBilling({ config, store, kelviq, log, now = () => Date.now
     lastSync.set(userId, now());
 
     const profile = await store.getProfile(userId);
-    if (profile?.plan_source === "manual") return profile.plan;
+    // A plan granted by hand (scripts/set-plan.js) is never taken away by the sync. A hand-set
+    // "free" is just the default, so Kelviq may still upgrade that account when it pays.
+    if (profile?.plan_source === "manual" && profile.plan !== "free") return profile.plan;
 
     let subs;
     try {

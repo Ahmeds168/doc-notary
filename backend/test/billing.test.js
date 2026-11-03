@@ -164,6 +164,15 @@ test("/api/me re-checks Kelviq at most once per interval and survives a Kelviq o
   assert.equal(me.body.plan, "standard");
 });
 
+test("a hand-set Free account still upgrades when it pays", async () => {
+  const h = await setup();
+  const { user, token } = await h.signUp();
+  await h.store.setUserPlan(user.id, "free", "manual");
+  h.kelviq.subscriptions.set(user.id, [activeSub()]);
+  assert.equal((await request(h.app).post("/api/billing/sync").set(auth(token))).body.plan, "standard");
+  assert.equal((await h.store.getProfile(user.id)).plan_source, "kelviq");
+});
+
 test("plans set by hand are never overwritten by the sync", async () => {
   const h = await setup();
   const { user, token } = await h.signUp();
