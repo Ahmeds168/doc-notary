@@ -19,6 +19,7 @@ Doc Notary is an independent software service based in Pakistan. It is in beta: 
 
 - Researchers and journals showing when a manuscript, dataset or draft existed (for example before submission or peer review).
 - Freelancers, designers and writers keeping evidence of when they had their work in hand.
+- Journalists, documentary makers and eyewitnesses showing which copy of a video, photo or recording is the original: a matching copy is byte-for-byte unchanged since it was recorded, however often it is reposted or edited elsewhere. (It proves the file existed by that time, not where or by whom it was captured; capture-time standards such as C2PA Content Credentials cover that.)
 
 ## Plans
 

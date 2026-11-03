@@ -25,6 +25,11 @@ export function AboutPage() {
       <ul>
         <li>Journals and researchers who want to show when a manuscript, dataset or draft existed.</li>
         <li>Freelancers and creators who want evidence of when they had their work in hand.</li>
+        <li>
+          Journalists, documentary makers and eyewitnesses who want to show which version of a video, photo or
+          recording is the original: a copy that matches the fingerprint is byte-for-byte unchanged since it was
+          recorded, however often it is reposted or re-edited elsewhere.
+        </li>
       </ul>
       <p>
         A proof shows existence at a point in time. It does not prove authorship and is not a legal notarization. See
