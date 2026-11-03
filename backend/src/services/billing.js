@@ -118,10 +118,13 @@ export function createBilling({ config, store, kelviq, log, now = () => Date.now
     const chargePeriod = CHARGE_PERIODS[period];
     if (!chargePeriod) throw new HttpError(400, "INVALID_PERIOD", 'Choose "monthly" or "yearly".');
 
+    const already = () => new HttpError(409, "ALREADY_SUBSCRIBED", "You're already on the Standard plan.");
     const profile = await store.getProfile(user.id);
-    if (profile?.plan === "standard") {
-      throw new HttpError(409, "ALREADY_SUBSCRIBED", "You're already on the Standard plan.");
-    }
+    if (profile?.plan === "standard") throw already();
+
+    // Ask Kelviq directly too: a payment made seconds ago may not be synced yet, and a
+    // second checkout would charge twice. If Kelviq can't be checked, don't open checkout.
+    if ((await syncPlan(user.id, { force: true })) === "standard") throw already();
 
     await ensureCustomer(user);
     const session = await kelviq.createCheckoutSession({

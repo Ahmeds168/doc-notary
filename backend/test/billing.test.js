@@ -97,6 +97,22 @@ test("the funnel counts checkout starts, returns and upgrades without storing wh
   assert.deepEqual(cols.map((c) => c.column_name).sort(), ["created_at", "event", "id", "period"]);
 });
 
+test("checkout refuses a payment Kelviq has but Doc Notary hasn't synced yet, and fails closed if Kelviq is down", async () => {
+  const h = await setup();
+  const { user, token } = await h.signUp();
+  h.kelviq.subscriptions.set(user.id, [activeSub()]); // paid moments ago, not synced
+  const dup = await request(h.app).post("/api/billing/checkout").set(auth(token)).send({ period: "monthly" });
+  assert.equal(dup.status, 409);
+  assert.equal(dup.body.code, "ALREADY_SUBSCRIBED");
+  assert.equal(h.kelviq.calls.filter(([n]) => n === "createCheckoutSession").length, 0);
+
+  const other = await h.signUp();
+  h.kelviq.failNext = new KelviqError("Bad gateway", 502);
+  const down = await request(h.app).post("/api/billing/checkout").set(auth(other.token)).send({ period: "monthly" });
+  assert.equal(down.status, 502);
+  assert.equal(h.kelviq.calls.filter(([n]) => n === "createCheckoutSession").length, 0);
+});
+
 test("checkout rejects bad periods, anonymous users, existing subscribers, and missing configuration", async () => {
   const h = await setup();
   const { token } = await h.signUp();
