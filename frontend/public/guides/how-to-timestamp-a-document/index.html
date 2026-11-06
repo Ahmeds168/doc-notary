@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Timestamp a Document and Prove When It Existed (Free Methods) | Doc Notary</title>
+  <meta name="description" content="How to timestamp a document so you can prove it existed on a certain date: what works, what doesn't (file dates, emailing yourself), and step-by-step free options using a timestamp authority or a blockchain." />
+  <link rel="canonical" href="https://www.doc-notary.com/guides/how-to-timestamp-a-document" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Doc Notary" />
+  <meta property="og:url" content="https://www.doc-notary.com/guides/how-to-timestamp-a-document" />
+  <meta property="og:title" content="How to Timestamp a Document and Prove When It Existed" />
+  <meta property="og:description" content="What works, what doesn't, and step-by-step free ways to fix a file's existence to a date." />
+  <meta property="og:image" content="https://www.doc-notary.com/guides/og-timestamp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.doc-notary.com/guides/og-timestamp.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Article","headline":"How to Timestamp a Document and Prove When It Existed","description":"What works, what doesn't, and step-by-step free ways to fix a file's existence to a date.","image":"https://www.doc-notary.com/guides/og-timestamp.png","datePublished":"2026-11-06","dateModified":"2026-11-06","author":{"@type":"Person","name":"Syed Ahmed Ali Shah","url":"https://ahmedalishah.vercel.app/"},"publisher":{"@type":"Organization","name":"Doc Notary","url":"https://www.doc-notary.com/"},"mainEntityOfPage":"https://www.doc-notary.com/guides/how-to-timestamp-a-document"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doc Notary","item":"https://www.doc-notary.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.doc-notary.com/guides"},{"@type":"ListItem","position":3,"name":"How to timestamp a document"}]}
+  ]}
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="/" aria-label="Doc Notary home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#b8863b" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#b8863b"/></svg>
+        Doc Notary
+      </a>
+      <nav class="g-nav" aria-label="Site">
+        <a href="/">Notarize &amp; verify</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="g-article">
+    <p class="g-crumbs"><a href="/">Doc Notary</a> › <a href="/guides">Guides</a></p>
+    <h1>How to Timestamp a Document and Prove When It Existed</h1>
+    <p class="g-meta">By Syed Ahmed Ali Shah · 6 November 2026 · 7 min read</p>
+
+    <div class="g-summary">
+      <p class="g-summary__label">In short</p>
+      <p>File dates and emails to yourself are easy to fake. A real timestamp ties the file's exact fingerprint to a time recorded by someone else, and anyone can check it later. You can do that for free with a timestamp authority (RFC 3161) or a public blockchain, in a few minutes.</p>
+    </div>
+
+    <img class="g-banner" src="/guides/banner-timestamp.png" width="1200" height="560" alt="A document's SHA-256 fingerprint being fixed to a date on a public record" />
+
+    <p>You finish a manuscript, a logo, a business plan or a contract draft, and you'll soon show it to someone. If there's ever a dispute about who had it first, or whether it was changed afterwards, you'll want evidence that this exact version existed on this date. That's what a document timestamp gives you.</p>
+    <p>This guide explains what a timestamp has to do to be worth anything, which common methods fall short, and how to make a proper one, step by step, mostly for free.</p>
+
+    <h2>What a useful timestamp needs</h2>
+    <p>A timestamp is only as good as the answer to "why should anyone believe this date?" A useful one has four properties:</p>
+    <ol>
+      <li><strong>It is tied to the exact content.</strong> Not to a file name or a folder, but to the bytes of the file. In practice that means a cryptographic fingerprint (a hash, usually SHA-256) that changes completely if a single character changes.</li>
+      <li><strong>The time comes from someone other than you.</strong> If you control the clock, you can set the date to whatever you like.</li>
+      <li><strong>Anyone can check it later.</strong> A judge, a client or a journal editor should be able to verify it without trusting your word.</li>
+      <li><strong>It outlives the service.</strong> Ideally the proof still works if the company that made it disappears.</li>
+    </ol>
+    <p>Keep those four points in mind and the popular shortcuts are easy to judge.</p>
+
+    <h2>Methods that don't hold up well</h2>
+    <h3>The file's "created" or "modified" date</h3>
+    <p>Your computer shows a date for every file, but it records whatever the system clock said, and it can be changed in seconds with built-in commands or by simply changing the clock. Copying, downloading or zipping a file often resets it too. It fails the second and third tests.</p>
+    <h3>Emailing it to yourself</h3>
+    <p>An email in your inbox carries a date, and the provider's records are harder to fake than a file date. But the proof sits in an account you control, it ties the date to an attachment rather than to a fingerprint anyone can recompute, and getting the provider to confirm its logs is slow and uncertain. It's better than nothing, not much more.</p>
+    <h3>Posting a copy to yourself</h3>
+    <p>The sealed-envelope trick, often called "poor man's copyright", has a reputation it doesn't deserve. Quoting the US Copyright Office, Nolo notes that "there is no provision in the copyright law regarding any such type of protection", and that the practice is no substitute for registration (<a href="https://www.nolo.com/legal-encyclopedia/poor-mans-copyright.html">Nolo</a>). Envelopes can also be opened and resealed.</p>
+    <h3>Commit dates in Git or a cloud folder's version history</h3>
+    <p>Version history is excellent for your own records, but the dates come from your machine or your account. Git, for example, lets you set any commit date you want with a single option. Treat these as supporting evidence, not proof.</p>
+
+    <h2>Method 1: A trusted timestamp authority (RFC 3161)</h2>
+    <p>A timestamp authority (TSA) receives your file's fingerprint, adds the current time and signs both with its certificate. The protocol is a long-established internet standard, <a href="https://www.rfc-editor.org/rfc/rfc3161">RFC 3161</a>. You never send the file itself, only its hash, so the content stays private.</p>
+    <p>In the European Union, a <em>qualified</em> electronic timestamp from a certified provider carries a legal presumption of accuracy for its date and the integrity of the data under the eIDAS regulation (<a href="https://www.legislation.gov.uk/eur/2014/910/article/41">eIDAS, Article 41</a>). Qualified timestamps are paid services, but free authorities exist for everyday use. <a href="https://www.freetsa.org/index_cat.php">FreeTSA</a> describes itself as "a free Time Stamp Authority" and documents the commands for using it with OpenSSL:</p>
+<pre><code># 1. Make a timestamp request from your file's hash
+openssl ts -query -data contract.pdf -no_nonce -sha512 -cert -out contract.tsq
+
+# 2. Send it to the authority and save the signed response
+curl -H "Content-Type: application/timestamp-query" --data-binary '@contract.tsq' https://freetsa.org/tsr &gt; contract.tsr
+
+# 3. Later, verify (after downloading FreeTSA's tsa.crt and cacert.pem)
+openssl ts -verify -in contract.tsr -queryfile contract.tsq -CAfile cacert.pem -untrusted tsa.crt</code></pre>
+    <p>Keep the <code>.tsr</code> file next to the original. If you sign PDFs, Adobe Acrobat can also add trusted timestamps from a timestamp server as part of the signature (<a href="https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html">Adobe</a>).</p>
+    <p><strong>The weak point:</strong> the proof depends on the authority's certificate. If the authority shuts down or its certificate is withdrawn, checking old timestamps gets harder.</p>
+
+    <h2>Method 2: Anchoring the fingerprint on a public blockchain</h2>
+    <p>The other approach writes the file's fingerprint into a public blockchain. Once the block is confirmed, nobody, not even the service that wrote it, can alter it or back-date it, and anyone can check it against the public record without an account. That covers all four tests above, including surviving the service.</p>
+    <p><strong>OpenTimestamps</strong> is a free, open-source way to do this on Bitcoin. As its site puts it, "a timestamp proves that some data existed prior to some point in time" (<a href="https://opentimestamps.org/">OpenTimestamps</a>). You can stamp a file on the website or with its command-line client; the proof becomes complete once it is included in a Bitcoin block, which usually takes a few hours.</p>
+    <p><strong>Doc Notary</strong> (this site) does the same job through a simple web page, with a PDF certificate and a public verification link:</p>
+    <ol>
+      <li>Create a free account (three notarizations a month).</li>
+      <li>Drop the file on the home page. Your browser calculates its SHA-256 fingerprint.</li>
+      <li>Choose whether to store a private copy of the file for later download, or tick <strong>Record fingerprint only</strong> so the file never leaves your device (this works for files of any size, including long videos).</li>
+      <li>Notarize. The fingerprint and time are recorded on the blockchain and you can download a PDF proof certificate.</li>
+      <li>To check a copy later, anyone drops it on the <a href="/">verify box</a>. A match shows the recorded time.</li>
+    </ol>
+    <p>Doc Notary is in beta and currently records proofs on the Ethereum Sepolia test network, with a planned move to a production network.</p>
+
+    <h2>Method 3: A notary, when you need a signature</h2>
+    <p>A notary public checks a person's identity and witnesses a signature. That's the right tool for deeds, affidavits and forms the law requires to be notarized, but a notary vouches for who signed, not for when a draft or a design existed. For a deeper comparison, see <a href="https://ahmedalishah.vercel.app/blog/notary-vs-c2pa-vs-blockchain-timestamp">Notary, Content Credentials or blockchain timestamp?</a></p>
+
+    <h2>Which method should you use?</h2>
+    <div class="g-table-wrap">
+      <table>
+        <thead><tr><th></th><th>Timestamp authority</th><th>OpenTimestamps</th><th>Doc Notary</th></tr></thead>
+        <tbody>
+          <tr><td>Cost</td><td>Free (FreeTSA) to paid (qualified)</td><td>Free</td><td>Free plan; US$5/month for more</td></tr>
+          <tr><td>Skill needed</td><td>Command line, or a PDF signing tool</td><td>Website or command line</td><td>Web browser</td></tr>
+          <tr><td>Time to finish</td><td>Seconds</td><td>A few hours</td><td>About a minute</td></tr>
+          <tr><td>Who must you trust?</td><td>The authority</td><td>Nobody: Bitcoin is public</td><td>Nobody: the chain is public</td></tr>
+          <tr><td>Legal weight</td><td>Strong in the EU when qualified</td><td>Accepted case by case</td><td>Accepted case by case</td></tr>
+          <tr><td>Proof you keep</td><td><code>.tsr</code> file</td><td><code>.ots</code> file</td><td>PDF certificate and verify link</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For a contract in the EU where the date matters legally, use a qualified provider. For everything else, a free authority or a blockchain timestamp is plenty, and doing both costs nothing.</p>
+
+    <h2>A five-step routine that works</h2>
+    <ol>
+      <li><strong>Finish the version you want to protect.</strong> Every later edit produces a different fingerprint, so timestamp each version that matters.</li>
+      <li><strong>Keep an untouched original.</strong> Don't re-save, compress or convert it. Send copies to people "as a document" rather than through apps that shrink images and video.</li>
+      <li><strong>Timestamp it straight away,</strong> before you share it.</li>
+      <li><strong>Store the proof next to the file</strong>: the <code>.tsr</code>, <code>.ots</code> or PDF certificate.</li>
+      <li><strong>Back up both</strong> somewhere separate, such as cloud storage plus an external drive.</li>
+    </ol>
+
+    <h2>What a timestamp can't prove</h2>
+    <p>A timestamp shows that a file with exactly this content existed by a certain time. It doesn't show who created it, who owns it, or that nobody had it earlier. It is also not legal advice or a legal notarization. Check what your court, client or publisher accepts, and combine a timestamp with other evidence, like drafts, emails and witnesses, when the stakes are high.</p>
+
+    <section class="g-try" aria-label="Try it">
+      <h2>Timestamp a file now</h2>
+      <p>Drop a file on Doc Notary to record its fingerprint, free, or check a copy you've been sent. Verification never needs an account, and the file is fingerprinted in your browser.</p>
+      <a class="g-btn" href="/">Timestamp a file</a>
+      <a class="g-btn g-btn--ghost" href="/guides/check-if-a-file-has-been-changed">How to check a file</a>
+    </section>
+
+    <div class="g-related">
+      <h2>Sources</h2>
+      <ul class="g-sources">
+        <li><a href="https://www.rfc-editor.org/rfc/rfc3161">RFC 3161: Internet X.509 Public Key Infrastructure Time-Stamp Protocol</a></li>
+        <li><a href="https://www.legislation.gov.uk/eur/2014/910/article/41">eIDAS Regulation (EU) No 910/2014, Article 41</a></li>
+        <li><a href="https://www.freetsa.org/index_cat.php">FreeTSA: free RFC 3161 timestamp authority</a></li>
+        <li><a href="https://opentimestamps.org/">OpenTimestamps</a></li>
+        <li><a href="https://www.nolo.com/legal-encyclopedia/poor-mans-copyright.html">Nolo: Poor man's copyright</a></li>
+        <li><a href="https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html">Adobe: Add time stamps in Acrobat</a></li>
+      </ul>
+      <p class="g-note">This guide explains how timestamping works. It isn't legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="g-footer">
+    <nav aria-label="Footer">
+      <a href="/guides">Guides</a><a href="/pricing">Pricing</a><a href="/about">About &amp; Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refund Policy</a>
+    </nav>
+    <p>© 2026 Doc Notary · Pakistan · support@doc-notary.com</p>
+  </footer>
+</body>
+</html>

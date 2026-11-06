@@ -69,9 +69,9 @@ describe("site pages", () => {
 
   it("the home page still renders the app, with its original title and description", () => {
     renderAt("/");
-    expect(document.title).toBe("Document Notary — Proof of Existence on Sepolia");
+    expect(document.title).toBe("Timestamp a File and Prove It Hasn’t Changed — Free | Doc Notary");
     expect(meta("description")).toBe(
-      "Notarize any file with a tamper-proof on-chain hash. Verify authenticity and timestamp in seconds."
+      "Timestamp a document to prove when it existed, and check that a file hasn’t been changed. Doc Notary records its SHA-256 fingerprint on a public blockchain. Verify free."
     );
     expect(screen.getByText(/Prove a file existed/)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Verify" })).toBeTruthy();
@@ -111,6 +111,7 @@ describe("footer", () => {
       .getAllByRole("link")
       .map((a) => [a.textContent, a.getAttribute("href")]);
     expect(links).toEqual([
+      ["Guides", "/guides"],
       ["Pricing", "/pricing"],
       ["About & Contact", "/about"],
       ["Terms", "/terms"],

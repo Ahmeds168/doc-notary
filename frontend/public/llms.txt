@@ -31,6 +31,8 @@ Doc Notary is an independent software service based in Pakistan. It is in beta: 
 ## Pages
 
 - [Home and verify](https://www.doc-notary.com/): notarize or verify a file
+- [How to timestamp a document and prove when it existed](https://www.doc-notary.com/guides/how-to-timestamp-a-document): free and paid methods, step by step
+- [How to check if a file has been changed](https://www.doc-notary.com/guides/check-if-a-file-has-been-changed): comparing SHA-256 fingerprints on Windows, Mac, Linux or in the browser
 - [Pricing](https://www.doc-notary.com/pricing)
 - [About & Contact](https://www.doc-notary.com/about)
 - [Terms of Service](https://www.doc-notary.com/terms)

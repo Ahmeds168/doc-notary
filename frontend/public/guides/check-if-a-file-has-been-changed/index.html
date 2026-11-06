@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Check If a File Has Been Changed (Windows, Mac, Phone) | Doc Notary</title>
+  <meta name="description" content="How to verify a file hasn't been changed or tampered with: compare its SHA-256 fingerprint on Windows, Mac, Linux or in your browser, what a mismatch really means, and why file dates can't be trusted." />
+  <link rel="canonical" href="https://www.doc-notary.com/guides/check-if-a-file-has-been-changed" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Doc Notary" />
+  <meta property="og:url" content="https://www.doc-notary.com/guides/check-if-a-file-has-been-changed" />
+  <meta property="og:title" content="How to Check If a File Has Been Changed" />
+  <meta property="og:description" content="Compare a file's SHA-256 fingerprint on Windows, Mac, Linux or in your browser, and know what a mismatch means." />
+  <meta property="og:image" content="https://www.doc-notary.com/guides/og-check.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.doc-notary.com/guides/og-check.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Article","headline":"How to Check If a File Has Been Changed","description":"Compare a file's SHA-256 fingerprint on Windows, Mac, Linux or in your browser, and know what a mismatch means.","image":"https://www.doc-notary.com/guides/og-check.png","datePublished":"2026-11-06","dateModified":"2026-11-06","author":{"@type":"Person","name":"Syed Ahmed Ali Shah","url":"https://ahmedalishah.vercel.app/"},"publisher":{"@type":"Organization","name":"Doc Notary","url":"https://www.doc-notary.com/"},"mainEntityOfPage":"https://www.doc-notary.com/guides/check-if-a-file-has-been-changed"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doc Notary","item":"https://www.doc-notary.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.doc-notary.com/guides"},{"@type":"ListItem","position":3,"name":"How to check if a file has been changed"}]}
+  ]}
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="/" aria-label="Doc Notary home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#b8863b" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#b8863b"/></svg>
+        Doc Notary
+      </a>
+      <nav class="g-nav" aria-label="Site">
+        <a href="/">Notarize &amp; verify</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="g-article">
+    <p class="g-crumbs"><a href="/">Doc Notary</a> › <a href="/guides">Guides</a></p>
+    <h1>How to Check If a File Has Been Changed</h1>
+    <p class="g-meta">By Syed Ahmed Ali Shah · 6 November 2026 · 7 min read</p>
+
+    <div class="g-summary">
+      <p class="g-summary__label">In short</p>
+      <p>Don't trust a file's date or size. Calculate its SHA-256 fingerprint and compare it with a fingerprint you trust: one the sender published, one you recorded earlier, or one fixed on a public record. Identical fingerprints mean identical files, byte for byte.</p>
+    </div>
+
+    <img class="g-banner" src="/guides/banner-check.png" width="1200" height="560" alt="Two files' SHA-256 fingerprints compared side by side: one matches, one doesn't" />
+
+    <p>Someone sends you a signed contract and you want to be sure it's the version you agreed. A video is going around and you need to know whether it's the original or an edited copy. You download a program and want to know it hasn't been tampered with on the way. Each time, the question is the same: <em>is this file exactly the one it's supposed to be?</em></p>
+    <p>You can answer that yourself in under a minute, with tools already on your computer or phone. Here's how, and how to read the result correctly.</p>
+
+    <h2>Why dates and sizes don't tell you</h2>
+    <p>The "modified" date your computer shows is simply what the clock said when the file was last saved, and it can be set to anything. Copying or downloading a file often changes it as well. File size is no better: change one word for another of the same length and the size stays identical. To know whether the <em>content</em> changed, you have to look at the content itself.</p>
+
+    <h2>Fingerprints: the reliable way</h2>
+    <p>A cryptographic hash function reads every byte of a file and produces a short, fixed-length value called a hash, checksum or fingerprint. For SHA-256, the function defined by the US standards body NIST in its Secure Hash Standard (<a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf">FIPS 180-4</a>), it's always 64 characters, such as:</p>
+<pre><code>3cbcfddec145e3382d592266be193e5be53443138ee6ab6ca09ff20df609e268</code></pre>
+    <p>Three properties make it useful:</p>
+    <ul>
+      <li><strong>The same file always gives the same fingerprint,</strong> on any computer, in any program.</li>
+      <li><strong>Any change gives a completely different one.</strong> Edit a comma and the whole value changes, not just one character.</li>
+      <li><strong>You can't work backwards.</strong> The fingerprint reveals nothing about the content, so it's safe to share.</li>
+    </ul>
+    <p>Microsoft's documentation sums up the point: "the purpose of hash values is to provide a cryptographically-secure way to verify that the contents of a file have not been changed" (<a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft Learn</a>).</p>
+
+    <h2>How to get a file's fingerprint</h2>
+    <h3>Windows</h3>
+    <p>Open <strong>PowerShell</strong> (search for it in the Start menu) and run the command below with your own file's path. It uses SHA-256 by default.</p>
+<pre><code>Get-FileHash "C:\Users\you\Downloads\contract.pdf"</code></pre>
+    <p>The older Command Prompt has an equivalent:</p>
+<pre><code>certutil -hashfile "C:\Users\you\Downloads\contract.pdf" SHA256</code></pre>
+    <h3>Mac</h3>
+    <p>Open <strong>Terminal</strong>, type <code>shasum -a 256 </code> (with a space at the end), drag the file onto the window to fill in its path, and press Return.</p>
+<pre><code>shasum -a 256 ~/Downloads/contract.pdf</code></pre>
+    <h3>Linux</h3>
+<pre><code>sha256sum contract.pdf</code></pre>
+    <h3>Phone, or without a command line</h3>
+    <p>Drop the file on the <a href="/">verify box on Doc Notary</a>. Your browser calculates the SHA-256 fingerprint on your own device; the file isn't uploaded, and you don't need an account. If that exact file was ever notarized, you'll also see when it was recorded.</p>
+
+    <h2>What to compare it with</h2>
+    <p>A fingerprint on its own tells you nothing. You need a trusted value to compare it with, and that value must come from somewhere other than the file you're checking:</p>
+    <ul>
+      <li><strong>A checksum the publisher lists</strong> on its download page, for software and datasets.</li>
+      <li><strong>A fingerprint you recorded yourself</strong> before sending the file out.</li>
+      <li><strong>One the sender gives you through a different channel,</strong> for example over the phone or in a separate message, so a person who tampered with the file couldn't also change the fingerprint.</li>
+      <li><strong>A timestamped record,</strong> from a timestamp authority or a public blockchain, which also tells you <em>when</em> that version existed. See <a href="/guides/how-to-timestamp-a-document">how to timestamp a document</a>.</li>
+    </ul>
+    <p>Compare all 64 characters, not just the first few. Pasting both values into a text editor's search, or using the verify box, avoids misreading.</p>
+
+    <h2>Reading the result</h2>
+    <p><strong>They match:</strong> the two files are identical, byte for byte. Nothing in the content has changed since the trusted fingerprint was made.</p>
+    <p><strong>They don't match:</strong> something is different, but not necessarily something sinister. Common innocent causes include:</p>
+    <ul>
+      <li>The file was opened and saved again, even without visible edits. Many programs rewrite internal data on save.</li>
+      <li>Photos and videos were re-encoded. Messaging apps and social networks usually compress media; WhatsApp, for example, compresses shared photos by default unless you send them as a document (<a href="https://www.ghacks.net/2023/06/28/how-to-send-photos-as-document-in-whatsapp-android-iphone/">gHacks</a>).</li>
+      <li>The file was converted, for example from Word to PDF, or exported again.</li>
+      <li>Hidden information such as metadata or a different line-ending style changed.</li>
+      <li>The download was incomplete or corrupted.</li>
+    </ul>
+    <p>A mismatch tells you that you don't have the original. To decide whether anything meaningful changed, find the original or ask the sender for it, then compare again.</p>
+
+    <h2>Avoid MD5 and SHA-1</h2>
+    <p>Some sites still list MD5 or SHA-1 checksums. They catch accidental corruption, but they're broken against deliberate tampering: someone can craft two different files with the same fingerprint. The US CERT Coordination Center warns that "weaknesses in the MD5 algorithm allow for collisions in output" and advises avoiding it (<a href="https://kb.cert.org/vuls/id/836068">CERT/CC VU#836068</a>). Use SHA-256 whenever you have the choice.</p>
+
+    <h2>Other checks worth knowing</h2>
+    <ul>
+      <li><strong>Digitally signed PDFs.</strong> Open the file in a PDF reader and look at the signature panel. It shows whether the document was changed after it was signed.</li>
+      <li><strong>Content Credentials (C2PA) on photos and videos.</strong> Some cameras and phones sign media when it's captured, recording the device and any edits. The credentials are often stripped when files are reposted, so a fingerprint check is still useful. There's more on that in <a href="https://ahmedalishah.vercel.app/blog/notary-vs-c2pa-vs-blockchain-timestamp">Notary, Content Credentials or blockchain timestamp?</a></li>
+    </ul>
+
+    <h2>Make it a habit</h2>
+    <p>The checks above only work if a trusted fingerprint exists. For anything important you create or receive, like contracts, manuscripts, original footage or design files, record its fingerprint the day you have it. Timestamping it on a public record does that and fixes the date at the same time, so whenever a copy turns up later, you'll know in seconds whether it's the real thing.</p>
+
+    <section class="g-try" aria-label="Try it">
+      <h2>Check a file now</h2>
+      <p>Drop a file on Doc Notary to see its SHA-256 fingerprint and whether it matches a recorded proof. The file stays on your device and no account is needed.</p>
+      <a class="g-btn" href="/">Check a file</a>
+      <a class="g-btn g-btn--ghost" href="/guides/how-to-timestamp-a-document">How to timestamp a file</a>
+    </section>
+
+    <div class="g-related">
+      <h2>Sources</h2>
+      <ul class="g-sources">
+        <li><a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf">NIST FIPS 180-4: Secure Hash Standard</a></li>
+        <li><a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft Learn: Get-FileHash</a></li>
+        <li><a href="https://kb.cert.org/vuls/id/836068">CERT/CC VU#836068: MD5 vulnerable to collision attacks</a></li>
+        <li><a href="https://www.ghacks.net/2023/06/28/how-to-send-photos-as-document-in-whatsapp-android-iphone/">gHacks: Sending photos as documents in WhatsApp</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="g-footer">
+    <nav aria-label="Footer">
+      <a href="/guides">Guides</a><a href="/pricing">Pricing</a><a href="/about">About &amp; Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refund Policy</a>
+    </nav>
+    <p>© 2026 Doc Notary · Pakistan · support@doc-notary.com</p>
+  </footer>
+</body>
+</html>

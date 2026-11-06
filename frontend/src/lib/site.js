@@ -24,6 +24,7 @@ export const BETA_NOTICE =
   "Doc Notary is in beta. Proofs are currently recorded on the Ethereum Sepolia test network, which may be reset or retired. We plan to move to a production network. When we do, we will re-record the proofs of paying customers on the new network at no extra cost. If Sepolia stops before that, affected paying customers can request a refund for the affected period.";
 
 export const FOOTER_LINKS = Object.freeze([
+  { href: "/guides", label: "Guides" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About & Contact" },
   { href: "/terms", label: "Terms" },
