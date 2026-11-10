@@ -33,6 +33,9 @@ Doc Notary is an independent software service based in Pakistan. It is in beta: 
 - [Home and verify](https://www.doc-notary.com/): notarize or verify a file
 - [How to timestamp a document and prove when it existed](https://www.doc-notary.com/guides/how-to-timestamp-a-document): free and paid methods, step by step
 - [How to check if a file has been changed](https://www.doc-notary.com/guides/check-if-a-file-has-been-changed): comparing SHA-256 fingerprints on Windows, Mac, Linux or in the browser
+- [How to verify a timestamp years later (and what to keep)](https://www.doc-notary.com/guides/how-to-verify-a-timestamp-years-later): the three things to store and how to check a blockchain proof with a block explorer
+- [Is a blockchain timestamp valid evidence?](https://www.doc-notary.com/guides/is-a-blockchain-timestamp-valid-evidence): what it proves, how the EU, US and France treat it, how to strengthen it
+- [MCP server docs](https://www.doc-notary.com/docs/mcp): connect Claude or ChatGPT to a free, read-only verify_fingerprint tool (no sign-in)
 - [Pricing](https://www.doc-notary.com/pricing)
 - [About & Contact](https://www.doc-notary.com/about)
 - [Terms of Service](https://www.doc-notary.com/terms)

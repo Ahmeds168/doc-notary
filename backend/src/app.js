@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import { createMcpRouter } from "./mcp.js";
 import { createDocumentsRouter } from "./routes/documents.js";
 import { createBillingRouter, createBillingWebhookHandler } from "./routes/billing.js";
 import { createBilling } from "./services/billing.js";
@@ -83,6 +84,9 @@ export function createApp({ config, store, chain, storage, auth, entitlements, n
       next(new HttpError(503, "ACCOUNT_UNAVAILABLE", "Couldn't load your account. Please try again shortly."));
     }
   });
+
+  // Public read-only MCP server (one tool: verify_fingerprint). No auth, no writes.
+  app.use("/mcp", createMcpRouter({ config, store, chain, log }));
 
   app.use("/api/billing", createBillingRouter({ auth, billing, log }));
 

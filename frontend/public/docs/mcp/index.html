@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doc Notary MCP Server: Verify File Fingerprints from Claude or ChatGPT | Doc Notary</title>
+  <meta name="description" content="Connect Claude or ChatGPT to Doc Notary's free, read-only MCP server to check whether a file's SHA-256 fingerprint is recorded on a public blockchain. No sign-in. Setup steps, the tool, and its limits." />
+  <link rel="canonical" href="https://www.doc-notary.com/docs/mcp" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Doc Notary" />
+  <meta property="og:url" content="https://www.doc-notary.com/docs/mcp" />
+  <meta property="og:title" content="Doc Notary MCP Server: Verify File Fingerprints from Claude or ChatGPT" />
+  <meta property="og:description" content="A free, read-only tool that lets an AI assistant check whether a file fingerprint is recorded on a public blockchain." />
+  <meta property="og:image" content="https://www.doc-notary.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"Doc Notary MCP Server: Verify File Fingerprints from Claude or ChatGPT","description":"How to connect Claude or ChatGPT to Doc Notary's read-only MCP server and check whether a file fingerprint is recorded on a public blockchain.","datePublished":"2026-11-10","dateModified":"2026-11-10","author":{"@type":"Person","name":"Syed Ahmed Ali Shah","url":"https://ahmedalishah.vercel.app/"},"publisher":{"@type":"Organization","name":"Doc Notary","url":"https://www.doc-notary.com/"},"mainEntityOfPage":"https://www.doc-notary.com/docs/mcp"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doc Notary","item":"https://www.doc-notary.com/"},{"@type":"ListItem","position":2,"name":"MCP server"}]}
+  ]}
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="/" aria-label="Doc Notary home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#b8863b" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#b8863b"/></svg>
+        Doc Notary
+      </a>
+      <nav class="g-nav" aria-label="Site">
+        <a href="/">Notarize &amp; verify</a>
+        <a href="/guides">Guides</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="g-article">
+    <p class="g-crumbs"><a href="/">Doc Notary</a> › MCP server</p>
+    <h1>Doc Notary MCP Server</h1>
+    <p class="g-meta">Documentation · Updated 10 November 2026</p>
+
+    <div class="g-summary">
+      <p class="g-summary__label">In short</p>
+      <p>Add one URL to Claude or ChatGPT and the assistant can check whether a file's SHA-256 fingerprint is recorded on Doc Notary's public blockchain record. It's free, needs no sign-in, and can only read: it can't record anything or change anything.</p>
+    </div>
+
+    <h2>Server details</h2>
+    <ul>
+      <li><strong>URL:</strong> <code>https://doc-notary-backend-4g87.onrender.com/mcp</code></li>
+      <li><strong>Transport:</strong> Streamable HTTP, stateless (HTTPS only)</li>
+      <li><strong>Sign-in:</strong> none. Choose "No sign-in" or "No Auth" when adding it.</li>
+      <li><strong>Tool:</strong> one, <code>verify_fingerprint</code> (read-only)</li>
+    </ul>
+
+    <h2>The tool: verify_fingerprint</h2>
+    <p>Checks whether a fingerprint has been recorded and returns the details anyone can use to confirm it.</p>
+    <p><strong>Input.</strong> <code>fingerprint</code>: the file's SHA-256 hash as exactly 64 hexadecimal characters, with no <code>0x</code> prefix. Anything else is rejected. Upper-case is fine.</p>
+    <p><strong>Output.</strong></p>
+    <ul>
+      <li><code>recorded</code>: true or false.</li>
+      <li><code>recordedAt</code>: when it was recorded, in UTC (ISO 8601), or null.</li>
+      <li><code>transactionHash</code> and <code>transactionUrl</code>: the blockchain transaction and its block explorer link, when known. They can be null for a record that exists but isn't yet in Doc Notary's index.</li>
+      <li><code>network</code> and <code>isTestNetwork</code>: where the record lives.</li>
+      <li><code>verifyUrl</code>: a public Doc Notary page where anyone can verify the same fingerprint.</li>
+      <li><code>summary</code>: a plain-language result.</li>
+    </ul>
+    <p><strong>Annotations.</strong> The tool declares <code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>idempotentHint: true</code> and <code>openWorldHint: false</code>: it only reads Doc Notary's own contract and index.</p>
+
+    <h2>Add it to Claude</h2>
+    <ol>
+      <li>Open Claude (web or desktop) and go to <strong>Customize &gt; Connectors</strong>.</li>
+      <li>Click <strong>Add custom connector</strong>.</li>
+      <li>Enter a name such as "Doc Notary" and the server URL above. If a sign-in choice is offered, pick <strong>No sign-in</strong>.</li>
+      <li>Click <strong>Add</strong>.</li>
+      <li>In a chat, use the <strong>+</strong> button, open <strong>Connectors</strong> and switch Doc Notary on.</li>
+    </ol>
+    <p>On Team and Enterprise plans, an organization owner adds the connector first under <strong>Organization settings &gt; Connectors</strong>. Anthropic's own instructions are in its <a href="https://claude.com/docs/connectors/custom/remote-mcp">custom connectors guide</a>; menu names can change.</p>
+
+    <h2>Add it to ChatGPT</h2>
+    <ol>
+      <li>Custom MCP connectors are a developer feature. In ChatGPT settings, under security and login, turn on <strong>Developer mode</strong>. It's labeled as elevated risk.</li>
+      <li>Open the page for adding a connector or plugin (it has a <strong>+</strong> button) and choose to create a new one.</li>
+      <li>Enter a name such as "Doc Notary", set the connection to <strong>Server URL</strong>, and paste the URL above.</li>
+      <li>Set authentication to <strong>No Auth</strong>, accept the risk notice and click <strong>Create</strong>.</li>
+      <li>In a chat, use the <strong>+</strong> next to the message box to select Doc Notary before you ask.</li>
+    </ol>
+    <p>Availability depends on your ChatGPT plan, and OpenAI renames these menus from time to time, so check <a href="https://help.openai.com/">OpenAI's help pages</a> if a step doesn't match.</p>
+
+    <h2>Using it</h2>
+    <p>An assistant can't read a file's bytes through this tool, and it shouldn't guess a fingerprint. Calculate the SHA-256 yourself first. The guide on <a href="/guides/check-if-a-file-has-been-changed">checking if a file has been changed</a> shows how on Windows, Mac and Linux. For example, on Linux:</p>
+<pre><code>sha256sum contract.pdf</code></pre>
+    <p>Then ask something like:</p>
+<pre><code>Is this file fingerprint recorded on Doc Notary?
+3cbcfddec145e3382d592266be193e5be53443138ee6ab6ca09ff20df609e268</code></pre>
+    <p>Only the 64-character fingerprint is sent. The file itself never leaves your device.</p>
+
+    <h2>What a result means</h2>
+    <ul>
+      <li><strong>Recorded:</strong> a file with exactly this content existed by the recorded time. A single changed byte would give a different fingerprint.</li>
+      <li><strong>Not recorded:</strong> either the file was never recorded with Doc Notary, or you checked a different version of it.</li>
+      <li><strong>It doesn't show</strong> who made or owns the file, and it isn't a legal notarization or legal advice.</li>
+      <li><strong>Test network:</strong> Doc Notary is in beta and currently records on the Ethereum Sepolia test network, with a planned move to a production network. <code>isTestNetwork</code> tells you which one a result came from.</li>
+    </ul>
+
+    <h2>Limits and good to know</h2>
+    <ul>
+      <li><strong>Rate limits.</strong> Requests are limited per IP address and across all users. A busy period can return "Too many requests"; try again after a minute.</li>
+      <li><strong>First request may be slow.</strong> The server runs on a free hosting plan that goes to sleep after about 15 minutes without traffic and can take around a minute to wake up. If the first check times out, ask again and it will answer quickly.</li>
+      <li><strong>Read-only, no accounts.</strong> The server has no sign-in and no tools to record, change or delete anything. The free-text label that can be stored with a record is never returned.</li>
+      <li><strong>What we keep.</strong> Requests are handled like normal web requests; see the <a href="/privacy">Privacy Policy</a>.</li>
+    </ul>
+
+    <section class="g-try" aria-label="Try it">
+      <h2>Prefer the browser?</h2>
+      <p>Drop a file on Doc Notary to check it. Your browser calculates the fingerprint locally and no account is needed.</p>
+      <a class="g-btn" href="/">Check a file</a>
+      <a class="g-btn g-btn--ghost" href="mailto:support@doc-notary.com">Report a problem</a>
+    </section>
+
+    <div class="g-related">
+      <h2>Sources</h2>
+      <ul class="g-sources">
+        <li><a href="https://claude.com/docs/connectors/custom/remote-mcp">Claude: custom connectors with remote MCP</a></li>
+        <li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a></li>
+        <li><a href="https://til.simonwillison.net/llms/mcp-in-claude-and-chatgpt">Simon Willison: adding a custom MCP server to Claude and ChatGPT</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="g-footer">
+    <nav aria-label="Footer">
+      <a href="/guides">Guides</a><a href="/docs/mcp">MCP server</a><a href="/pricing">Pricing</a><a href="/about">About &amp; Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refund Policy</a>
+    </nav>
+    <p>© 2026 Doc Notary · Pakistan · support@doc-notary.com</p>
+  </footer>
+</body>
+</html>

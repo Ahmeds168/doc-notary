@@ -181,6 +181,9 @@ export function loadConfig(env = process.env) {
     rateLimit: {
       notarizePerMinute: intVar(env, "RATE_LIMIT_NOTARIZE_PER_MINUTE", 5, problems, { min: 1 }),
       verifyPerMinute: intVar(env, "RATE_LIMIT_VERIFY_PER_MINUTE", 60, problems, { min: 1 }),
+      // MCP endpoint: higher per-IP cap (assistants share provider IPs) plus a global cap for the RPC.
+      mcpPerMinute: intVar(env, "RATE_LIMIT_MCP_PER_MINUTE", 120, problems, { min: 1 }),
+      mcpGlobalPerMinute: intVar(env, "RATE_LIMIT_MCP_GLOBAL_PER_MINUTE", 600, problems, { min: 1 }),
     },
 
     downloads: {

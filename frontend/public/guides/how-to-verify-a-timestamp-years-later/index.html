@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Verify a Blockchain Timestamp Years Later (and What to Keep) | Doc Notary</title>
+  <meta name="description" content="What to keep so you can prove a file's timestamp years from now, and how to check it yourself with a block explorer even if the service that recorded it is gone." />
+  <link rel="canonical" href="https://www.doc-notary.com/guides/how-to-verify-a-timestamp-years-later" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Doc Notary" />
+  <meta property="og:url" content="https://www.doc-notary.com/guides/how-to-verify-a-timestamp-years-later" />
+  <meta property="og:title" content="How to Verify a Timestamp Years Later (and What to Keep)" />
+  <meta property="og:description" content="Keep three things, and you can check your proof yourself years from now, with or without the service that made it." />
+  <meta property="og:image" content="https://www.doc-notary.com/guides/og-verify-later.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.doc-notary.com/guides/og-verify-later.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Article","headline":"How to Verify a Timestamp Years Later (and What to Keep)","description":"Keep three things, and you can check your proof yourself years from now, with or without the service that made it.","image":"https://www.doc-notary.com/guides/og-verify-later.png","datePublished":"2026-11-10","dateModified":"2026-11-10","author":{"@type":"Person","name":"Syed Ahmed Ali Shah","url":"https://ahmedalishah.vercel.app/"},"publisher":{"@type":"Organization","name":"Doc Notary","url":"https://www.doc-notary.com/"},"mainEntityOfPage":"https://www.doc-notary.com/guides/how-to-verify-a-timestamp-years-later"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doc Notary","item":"https://www.doc-notary.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.doc-notary.com/guides"},{"@type":"ListItem","position":3,"name":"How to verify a timestamp years later"}]}
+  ]}
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="/" aria-label="Doc Notary home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#b8863b" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#b8863b"/></svg>
+        Doc Notary
+      </a>
+      <nav class="g-nav" aria-label="Site">
+        <a href="/">Notarize &amp; verify</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="g-article">
+    <p class="g-crumbs"><a href="/">Doc Notary</a> › <a href="/guides">Guides</a></p>
+    <h1>How to Verify a Timestamp Years Later (and What to Keep)</h1>
+    <p class="g-meta">By Syed Ahmed Ali Shah · 10 November 2026 · 8 min read</p>
+
+    <div class="g-summary">
+      <p class="g-summary__label">In short</p>
+      <p>Keep three things: the original file exactly as it was, its SHA-256 fingerprint, and the transaction ID of the record. With those, anyone can recompute the fingerprint, look the transaction up on a public block explorer and see the recorded time, without needing the service that created the record.</p>
+    </div>
+
+    <img class="g-banner" src="/guides/banner-verify-later.png" width="1200" height="560" alt="Three things to keep: the fingerprint, the transaction ID and the original file" />
+
+    <p>A timestamp is only useful on the day someone doubts you, and that day may be years after you made the record. By then you may have a new laptop, a different email address, and no memory of which website you used. The good news is that a proof recorded on a public blockchain doesn't depend on the company that made it. The part you have to look after is a small bundle of information.</p>
+    <p>This guide explains what that bundle is, how to store it, how to check a proof yourself step by step, and what can go wrong over a long time.</p>
+
+    <h2>What a timestamp proof is made of</h2>
+    <p>When a file is timestamped on a blockchain, the file itself is normally not published. Instead a short fingerprint of it is. A fingerprint, also called a hash, is a 64-character value calculated from every byte of the file with SHA-256, the function defined in the US standard <a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf">FIPS 180-4</a>. The same file always gives the same fingerprint, and changing even one character gives a completely different one. If you haven't met fingerprints before, <a href="/guides/check-if-a-file-has-been-changed">how to check if a file has been changed</a> explains them in plain words.</p>
+    <p>The fingerprint is then written into a transaction on a public blockchain. The transaction sits in a block, and every block has a time. That is the timestamp. Anyone can read it, and nobody, including the company that sent it, can quietly edit it afterwards.</p>
+    <p>So a complete proof has three parts, and you need all three:</p>
+    <ol>
+      <li><strong>The original file.</strong> The fingerprint is just a summary. Without the file you can't show what it was a summary of.</li>
+      <li><strong>The fingerprint.</strong> It links the file to the record.</li>
+      <li><strong>The transaction ID.</strong> A long value starting with <code>0x</code> that tells anyone exactly where on the blockchain the record is.</li>
+    </ol>
+
+    <h2>What to keep, and where</h2>
+    <p><strong>The original file, with its bytes untouched.</strong> This is the one people get wrong. Opening a file and saving it again, even without visible changes, can rewrite parts of it and change the fingerprint. Photos and videos get re-encoded when they're sent through many messaging apps and social networks. Converting a Word file to PDF creates a different file altogether. Keep the exact file you timestamped, mark it read-only, and do your editing on copies. If you must put it in a zip file or an archive, keep the original inside it unchanged and note the fingerprint of the original somewhere outside the archive too.</p>
+    <p><strong>The fingerprint and the transaction ID, as plain text.</strong> Save them in a note, in a spreadsheet, and in an email to yourself. They are short, they carry no confidential information, and they can be re-typed if everything else is lost. If your service gave you a certificate, such as the PDF certificate Doc Notary produces when you notarize a file, keep it. It lists the fingerprint, the time and the network, and links to a public verification page.</p>
+    <p><strong>The name of the network.</strong> Write down which blockchain the record is on. A transaction ID is only meaningful together with its network, because the same kind of value can exist on several. Certificates normally say it; a plain note should too.</p>
+    <p><strong>Copies in more than one place.</strong> One cloud folder, one external drive, and one with a person you trust is a sensible minimum. Check them occasionally by recalculating the fingerprint of the stored copy. If it still matches, the copy is intact. A mismatch tells you a copy has been damaged while you still have time to replace it from another one.</p>
+
+    <h2>How to verify a proof yourself</h2>
+    <p>These steps need no account and no cooperation from the service that created the record.</p>
+    <h3>Step 1: Recalculate the fingerprint</h3>
+    <p>Run SHA-256 on the file you've kept. On Windows, in PowerShell, <code>Get-FileHash</code> uses SHA-256 by default (<a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft Learn</a>):</p>
+<pre><code>Get-FileHash "C:\Users\you\Documents\contract.pdf"</code></pre>
+    <p>On a Mac, use <code>shasum -a 256 contract.pdf</code>. On Linux, use <code>sha256sum contract.pdf</code>. You can also drop the file on the <a href="/">verify box on Doc Notary</a>, which calculates it in your browser without uploading the file.</p>
+    <h3>Step 2: Compare it with the recorded fingerprint</h3>
+    <p>Compare all 64 characters with the fingerprint on your certificate or in your notes. If they differ, the file you hold is not the one that was recorded. Don't assume the proof is broken. Look for the original in your other copies instead.</p>
+    <h3>Step 3: Look up the transaction</h3>
+    <p>Open a block explorer for the right network. A block explorer is a public website that lets anyone read a blockchain. For Ethereum-based networks the best-known one is Etherscan; test networks have their own versions, such as <code>sepolia.etherscan.io</code> for the Sepolia test network. Paste the transaction ID into the search box. The page shows the block the transaction is in and, next to it, the date and time of that block, which is the timestamp of your proof.</p>
+    <h3>Step 4: Find your fingerprint in the record</h3>
+    <p>The transaction page also shows what was sent and what the contract logged. Look for your 64-character fingerprint in the input data or in the event logs. Where exactly it appears depends on how the contract was written, but it is there for anyone to read. A block time marks when a block was added to the chain, so treat it as a moment in time, not a stopwatch reading to the second.</p>
+    <p>When all four steps agree, you've shown that a file with this exact content existed by the time of that block, and you did it using only public information.</p>
+    <h3>Shortcut: the public verification page</h3>
+    <p>Doc Notary also gives every proof a public link of the form <code>https://www.doc-notary.com/verify/0x…</code> that shows the same result in one step. It's convenient, but the four steps above are what you can rely on if a website ever goes away. That independence is the reason to use a public blockchain in the first place.</p>
+
+    <h2>What can go wrong over many years</h2>
+    <p><strong>The file changed.</strong> This is by far the most common problem, and it's why the original and its copies matter more than anything else. The fingerprint can't be reverse-engineered into the file. If every copy is gone, the proof still exists, but it no longer proves anything about a document you can't produce.</p>
+    <p><strong>The network was a test network, and test networks end.</strong> Test networks exist for developers to practise on, and they get retired. The Ethereum Foundation announced the end of life of the Holešky test network in September 2025, noting that after shutdown, client, testing and infrastructure teams would no longer support it (<a href="https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement">Ethereum Foundation</a>). That announcement named Sepolia as the recommended testnet and gave no end date for it, but nothing guarantees a test network will exist in ten years. Doc Notary is in beta and currently records proofs on the Sepolia test network, with a planned move to a production network. We say so openly: for something you will need to rely on for many years, a proof on a test network is weaker than one on a production blockchain. Keep your own copies, and when a production network is available, record the file there as well. A new record carries a later date, so the old one remains your evidence for the earlier date.</p>
+    <p><strong>You can't find the transaction ID.</strong> Services come and go, accounts get closed, emails get deleted. This is why we suggest writing the ID in several places. If you only have the fingerprint, a service that keeps an index can sometimes find the record, but you shouldn't depend on that.</p>
+    <p><strong>Someone doubts the time itself.</strong> A blockchain timestamp shows a file existed by a certain time. It doesn't show who made it or that nobody had it earlier. For the legal side, see <a href="/guides/is-a-blockchain-timestamp-valid-evidence">is a blockchain timestamp valid evidence?</a></p>
+
+    <h2>A five-minute checklist</h2>
+    <ul>
+      <li>Make the file read-only and store it in two places.</li>
+      <li>Copy the fingerprint and the transaction ID into a note, a spreadsheet and an email to yourself.</li>
+      <li>Write down the network name.</li>
+      <li>Save the certificate PDF if there is one.</li>
+      <li>Once a year, recalculate the fingerprint of your stored copy and confirm it still matches.</li>
+    </ul>
+
+    <section class="g-try" aria-label="Try it">
+      <h2>See a proof in action</h2>
+      <p>Drop a file on Doc Notary to calculate its fingerprint and check whether it matches a recorded proof. The file stays on your device and no account is needed.</p>
+      <a class="g-btn" href="/">Check a file</a>
+      <a class="g-btn g-btn--ghost" href="/guides/how-to-timestamp-a-document">How to timestamp a file</a>
+    </section>
+
+    <div class="g-related">
+      <h2>Sources</h2>
+      <ul class="g-sources">
+        <li><a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf">NIST FIPS 180-4: Secure Hash Standard</a></li>
+        <li><a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft Learn: Get-FileHash</a></li>
+        <li><a href="https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement">Ethereum Foundation: Holešky shutdown announcement (1 September 2025)</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="g-footer">
+    <nav aria-label="Footer">
+      <a href="/guides">Guides</a><a href="/pricing">Pricing</a><a href="/about">About &amp; Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refund Policy</a>
+    </nav>
+    <p>© 2026 Doc Notary · Pakistan · support@doc-notary.com</p>
+  </footer>
+</body>
+</html>
