@@ -14,6 +14,7 @@
     <style>.js #root > main.prerender { display: none; }</style>
     <title>Timestamp a File and Prove It Hasn’t Changed — Free | Doc Notary</title>
     <meta name="description" content="Timestamp a document to prove when it existed, and check that a file hasn’t been changed. Doc Notary records its SHA-256 fingerprint on a public blockchain. Verify free." />
+    <link rel="canonical" href="https://www.doc-notary.com/" />
 
     <!-- Link previews (LinkedIn, X, WhatsApp, Slack). Crawlers don't run JS, so these are static. -->
     <meta property="og:type" content="website" />
@@ -29,6 +30,75 @@
     <meta name="twitter:title" content="Doc Notary — Prove a file existed, unaltered, at this moment" />
     <meta name="twitter:description" content="Seal a file's SHA-256 fingerprint on a public blockchain. Anyone can verify a copy in their browser, free." />
     <meta name="twitter:image" content="https://www.doc-notary.com/og-image.png" />
+
+    <!-- Structured data for the homepage only. App.jsx removes it on every other route (see usePageMeta).
+         Prices must match src/lib/plans.js; src/__tests__/seo.test.jsx checks that. -->
+    <script type="application/ld+json" id="ld-home">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.doc-notary.com/#organization",
+          "name": "Doc Notary",
+          "url": "https://www.doc-notary.com/",
+          "email": "support@doc-notary.com",
+          "description": "Doc Notary is an independent software service that records a file's SHA-256 fingerprint and a timestamp on a public blockchain, so anyone can later check that a copy of the file existed unaltered at that time."
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.doc-notary.com/#app",
+          "name": "Doc Notary",
+          "url": "https://www.doc-notary.com/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Web app that timestamps a file by recording its SHA-256 fingerprint on a public blockchain, without putting the file on-chain. Anyone can verify a copy in their browser, free and with no account. A proof shows that a file existed at a point in time; it is not a legal notarization and does not prove authorship.",
+          "publisher": {
+            "@id": "https://www.doc-notary.com/#organization"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Free",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "3 notarizations a month and files up to 5 MB. Verification is free and unlimited on every plan."
+            },
+            {
+              "@type": "Offer",
+              "name": "Standard, monthly",
+              "price": "5",
+              "priceCurrency": "USD",
+              "description": "25 notarizations a month, files up to 25 MB, notarization history and email support. Taxes are added at checkout.",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "5",
+                "priceCurrency": "USD",
+                "billingDuration": "P1M",
+                "unitCode": "MON",
+                "valueAddedTaxIncluded": false
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Standard, yearly",
+              "price": "49",
+              "priceCurrency": "USD",
+              "description": "25 notarizations a month, files up to 25 MB, notarization history and email support. Taxes are added at checkout.",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "49",
+                "priceCurrency": "USD",
+                "billingDuration": "P1Y",
+                "unitCode": "ANN",
+                "valueAddedTaxIncluded": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root">

@@ -1,4 +1,5 @@
 import { normalizeHash } from "./hash.js";
+import { BUSINESS } from "./site.js";
 
 export const VERIFY_PATH_PREFIX = "/verify/";
 
@@ -70,4 +71,36 @@ export function resolvePage(pathname) {
   // Public verify links and email-confirmation links are handled by the home page.
   if (readVerifyRoute(path) || path === "/auth/confirm") return "home";
   return PAGE_PATHS[path] ?? "notFound";
+}
+
+/** The one canonical path for each page (aliases such as /contact point at their main page). */
+const CANONICAL_PATHS = Object.freeze({
+  home: "/",
+  pricing: "/pricing",
+  about: "/about",
+  terms: "/terms",
+  privacy: "/privacy",
+  refund: "/refund-policy",
+});
+
+/**
+ * Canonical URL for the page being shown, or null when there should be none (404s).
+ * Every route is served by the same index.html, so this runs in the browser and replaces the
+ * homepage canonical that index.html ships with. Without it, /pricing, /about and the legal pages
+ * would all tell search engines they are copies of the homepage.
+ * A valid /verify/<hash> link is its own canonical page; /auth/confirm and ?query variants
+ * of the homepage fold into "/".
+ */
+export function canonicalUrl(pathname, page) {
+  if (page === "notFound") return null;
+  if (page === "home") {
+    const verify = readVerifyRoute(pathname);
+    return `${BUSINESS.siteUrl}${verify?.hash ? verifyPath(verify.hash) : "/"}`;
+  }
+  return `${BUSINESS.siteUrl}${CANONICAL_PATHS[page]}`;
+}
+
+/** True only for the bare homepage, the one page that carries the Organization/SoftwareApplication JSON-LD. */
+export function isHomeRoot(pathname) {
+  return ((pathname || "/").replace(/\/+$/, "") || "/") === "/";
 }

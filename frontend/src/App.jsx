@@ -11,7 +11,7 @@ import { CheckoutBanner } from "./components/CheckoutBanner.jsx";
 import { useSession } from "./lib/useSession.js";
 import { supabase } from "./lib/supabase.js";
 import { confirmEmailFromUrl } from "./lib/confirmEmail.js";
-import { readVerifyRoute, resolvePage, PAGE_META } from "./lib/routes.js";
+import { readVerifyRoute, resolvePage, canonicalUrl, isHomeRoot, PAGE_META } from "./lib/routes.js";
 import { usePageMeta } from "./lib/usePageMeta.js";
 import { Footer } from "./components/Footer.jsx";
 import { PricingPage } from "./components/pages/PricingPage.jsx";
@@ -35,7 +35,12 @@ const PAGES = {
 /** Picks the page from the URL once (internal links are full page loads). */
 export default function App() {
   const [page] = useState(() => resolvePage(window.location.pathname));
-  usePageMeta({ ...PAGE_META[page], noindex: page === "notFound" });
+  usePageMeta({
+    ...PAGE_META[page],
+    noindex: page === "notFound",
+    canonical: canonicalUrl(window.location.pathname, page),
+    jsonLd: page === "home" && isHomeRoot(window.location.pathname),
+  });
 
   if (page === "home") return <HomePage />;
   const Page = PAGES[page];

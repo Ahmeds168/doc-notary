@@ -10,12 +10,36 @@ function setMeta(name, content) {
   tag.setAttribute("content", content);
 }
 
-/** Sets document.title and the meta description (and robots, for pages that shouldn't be indexed). */
-export function usePageMeta({ title, description, noindex = false }) {
+function setCanonical(href) {
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!href) {
+    link?.remove();
+    return;
+  }
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", href);
+}
+
+/** id of the homepage's Organization + SoftwareApplication JSON-LD in index.html. */
+export const HOME_JSON_LD_ID = "ld-home";
+
+/**
+ * Sets document.title, the meta description, the canonical link, and (for pages that shouldn't be
+ * indexed) robots. index.html ships the homepage's canonical and JSON-LD for crawlers that don't
+ * run JavaScript; this replaces the canonical on every other page and drops the homepage JSON-LD
+ * from them (jsonLd: false), so no other page claims to be the homepage.
+ */
+export function usePageMeta({ title, description, noindex = false, canonical = null, jsonLd = false }) {
   useEffect(() => {
     document.title = title;
     setMeta("description", description);
     if (noindex) setMeta("robots", "noindex");
     else document.head.querySelector('meta[name="robots"]')?.remove();
-  }, [title, description, noindex]);
+    setCanonical(canonical);
+    if (!jsonLd) document.getElementById(HOME_JSON_LD_ID)?.remove();
+  }, [title, description, noindex, canonical, jsonLd]);
 }
