@@ -112,6 +112,7 @@ describe("footer", () => {
       .map((a) => [a.textContent, a.getAttribute("href")]);
     expect(links).toEqual([
       ["Guides", "/guides"],
+      ["MCP server", "/docs/mcp"],
       ["Pricing", "/pricing"],
       ["About & Contact", "/about"],
       ["Terms", "/terms"],

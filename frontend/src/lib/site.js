@@ -25,6 +25,7 @@ export const BETA_NOTICE =
 
 export const FOOTER_LINKS = Object.freeze([
   { href: "/guides", label: "Guides" },
+  { href: "/docs/mcp", label: "MCP server" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About & Contact" },
   { href: "/terms", label: "Terms" },
