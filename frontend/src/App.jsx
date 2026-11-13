@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header.jsx";
 import { Hero } from "./components/Hero.jsx";
+import { Examples } from "./components/Examples.jsx";
 import { AppCard } from "./components/AppCard.jsx";
 import { Ledger } from "./components/Ledger.jsx";
 import { WakingBanner } from "./components/WakingBanner.jsx";
@@ -164,6 +165,7 @@ function HomePage() {
       <section className="app-card ledger-section">
         <Ledger session={session} account={account} refreshKey={refreshKey} />
       </section>
+      <Examples />
       <Footer />
     </div>
   );

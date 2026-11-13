@@ -1,0 +1,117 @@
+.examples {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 64px 24px 24px;
+}
+
+.examples__eyebrow {
+  color: var(--brass-300);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin: 0 0 10px 0;
+}
+
+.examples__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 600;
+  margin: 0;
+  color: var(--bone-100);
+}
+
+.examples__intro {
+  color: var(--bone-500);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: 10px 0 28px 0;
+}
+
+.examples__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.examples__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-800);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-lg);
+  padding: 20px 20px 18px;
+}
+
+.examples__who {
+  margin: 0 0 6px 0;
+  color: var(--brass-300);
+  font-size: 0.72rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.examples__title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bone-100);
+  margin: 0 0 10px 0;
+}
+
+.examples__story {
+  color: var(--bone-300);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0 0 14px 0;
+  flex: 1;
+}
+
+.examples__proves {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink-line);
+  color: var(--bone-300);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.examples__proves span {
+  color: var(--forest-300);
+  font-weight: 600;
+}
+
+.examples__moral {
+  margin: 24px 0 0 0;
+  color: var(--bone-300);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 70ch;
+}
+
+.examples__moral strong {
+  color: var(--bone-100);
+}
+
+.examples__moral a {
+  color: var(--brass-300);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .examples__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .examples {
+    padding-top: 48px;
+  }
+  .examples__grid {
+    grid-template-columns: 1fr;
+  }
+}
