@@ -32,8 +32,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .examples__card {
@@ -42,7 +42,7 @@
   background: var(--ink-800);
   border: 1px solid var(--ink-line);
   border-radius: var(--radius-lg);
-  padding: 20px 20px 18px;
+  padding: 22px 22px 20px;
 }
 
 .examples__who {
@@ -66,12 +66,15 @@
   color: var(--bone-300);
   font-size: 0.92rem;
   line-height: 1.6;
-  margin: 0 0 14px 0;
-  flex: 1;
+  margin: 0 0 12px 0;
+}
+
+.examples__story + .examples__story {
+  margin-bottom: 16px;
 }
 
 .examples__proves {
-  margin: 0;
+  margin: auto 0 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--ink-line);
   color: var(--bone-300);
@@ -101,13 +104,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-  .examples__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .examples {
     padding-top: 48px;
   }
