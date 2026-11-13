@@ -130,3 +130,23 @@ export async function getStats() {
 }
 
 export { API_BASE_URL };
+
+/** Try before sign-up: record one fingerprint without an account. Returns { ..., claimToken, verifyUrl }. */
+export async function guestNotarizeHash({ documentHash, filename, sizeBytes, contentType, turnstileToken }) {
+  const res = await fetch(`${API_BASE_URL}/api/documents/guest/notarize-hash`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ documentHash, filename, sizeBytes, contentType: contentType || undefined, turnstileToken: turnstileToken || undefined }),
+  });
+  return handleResponse(res);
+}
+
+/** Move a guest notarization into the signed-in account. */
+export async function claimGuestNotarization(claimToken, token) {
+  const res = await fetch(`${API_BASE_URL}/api/documents/guest/claim`, {
+    method: "POST",
+    headers: { ...authHeaders(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ claimToken }),
+  });
+  return handleResponse(res);
+}

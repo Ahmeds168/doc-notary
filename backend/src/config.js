@@ -186,6 +186,18 @@ export function loadConfig(env = process.env) {
       mcpGlobalPerMinute: intVar(env, "RATE_LIMIT_MCP_GLOBAL_PER_MINUTE", 600, problems, { min: 1 }),
     },
 
+    // Try before sign-up: one fingerprint-only notarization without an account.
+    guest: {
+      enabled: (env.GUEST_NOTARIZE_ENABLED ?? "true").trim().toLowerCase() !== "false",
+      // Global cap on guest notarizations per UTC day, and on guest ones in progress at once.
+      dailyLimit: intVar(env, "GUEST_DAILY_LIMIT", 25, problems, { min: 0, max: 10_000 }),
+      maxInFlight: intVar(env, "GUEST_MAX_IN_FLIGHT", 3, problems, { min: 1, max: 100 }),
+      // Per-IP cap (in memory, per process) over 24 hours.
+      perIpPerDay: intVar(env, "GUEST_PER_IP_PER_DAY", 1, problems, { min: 1, max: 100 }),
+      // Cloudflare Turnstile secret. When set, guest requests must carry a valid token.
+      turnstileSecret: (env.TURNSTILE_SECRET_KEY || "").trim() || null,
+    },
+
     downloads: {
       signedUrlTtlSeconds: intVar(env, "DOWNLOAD_URL_TTL_SECONDS", 300, problems, { min: 30, max: 3600 }),
     },
@@ -244,5 +256,6 @@ export function secretValues(config) {
     config.chain.rpcUrl, // RPC URLs usually embed an API key
     config.billing?.kelviqApiKey,
     config.billing?.kelviqWebhookSecret,
+    config.guest?.turnstileSecret,
   ].filter((v) => typeof v === "string" && v.length >= 8);
 }

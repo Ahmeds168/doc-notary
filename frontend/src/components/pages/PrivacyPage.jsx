@@ -35,6 +35,13 @@ export function PrivacyPage() {
         </li>
       </ul>
       <p>
+        <strong>Trying it without an account:</strong> you can record one file's fingerprint without signing up. As
+        with fingerprint-only, the file is never uploaded; we receive its hash and, privately, its name, size and type.
+        Your IP address is used only to limit free tries and isn't saved with the record. Your browser keeps a
+        one-time code so that, if you then create an account, the record moves into it; we store only a scrambled
+        (hashed) form of that code.
+      </p>
+      <p>
         When you verify a file, it is hashed in your browser and only the hash is sent to us. The file itself never
         leaves your device, and verification doesn't need an account.
       </p>
@@ -90,8 +97,10 @@ export function PrivacyPage() {
       <h2>Cookies and local storage</h2>
       <p>
         Doc Notary doesn't use advertising or tracking cookies. When you sign in, the Supabase sign-in library keeps
-        your session in your browser's local storage so you stay signed in; signing out removes it. Cloudflare
-        Turnstile runs a check in your browser when you sign in or sign up.
+        your session in your browser's local storage so you stay signed in; signing out removes it. If you record a
+        file without an account, the one-time code described above is kept in local storage until you sign in (or
+        for 30 days). Cloudflare Turnstile runs a check in your browser when you sign in, sign up or try it without
+        an account.
       </p>
 
       <h2>How long we keep data</h2>

@@ -6,7 +6,8 @@ import { AppCard } from "./components/AppCard.jsx";
 import { Ledger } from "./components/Ledger.jsx";
 import { WakingBanner } from "./components/WakingBanner.jsx";
 import { ConfirmBanner } from "./components/ConfirmBanner.jsx";
-import { getStats, getMe, syncBilling } from "./lib/api.js";
+import { getStats, getMe, syncBilling, claimGuestNotarization } from "./lib/api.js";
+import { readGuestClaim, clearGuestClaim } from "./lib/guestClaim.js";
 import { readUpgradeIntent, readCheckoutReturn, clearBillingParams, goToCheckout, billingErrorMessage, trackFunnel } from "./lib/billing.js";
 import { CheckoutBanner } from "./components/CheckoutBanner.jsx";
 import { useSession } from "./lib/useSession.js";
@@ -111,6 +112,26 @@ function HomePage() {
   }, [token, refreshKey]);
 
   const account = token && accountState.token === token ? accountState.account : null;
+
+  // After sign-up or sign-in, move a file recorded without an account into this account.
+  useEffect(() => {
+    if (!token) return undefined;
+    const pending = readGuestClaim();
+    if (!pending) return undefined;
+    let active = true;
+    claimGuestNotarization(pending.claimToken, token)
+      .then(() => {
+        clearGuestClaim();
+        if (active) setRefreshKey((k) => k + 1);
+      })
+      .catch((err) => {
+        // Already claimed or unknown: nothing more to do. Network errors: try again next visit.
+        if (err.status === 404 || err.status === 400) clearGuestClaim();
+      });
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   // Billing hand-offs (each runs once per page load):
   //  - /?upgrade=monthly|yearly from the Pricing page: continue to checkout after sign-in.

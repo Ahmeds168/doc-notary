@@ -39,3 +39,8 @@
     padding: 20px;
   }
 }
+
+.app-card__back {
+  margin: 16px 0 0;
+  text-align: center;
+}

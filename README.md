@@ -359,6 +359,7 @@ SQL lives in `backend/supabase/`. **Nothing is applied automatically.** Review a
 
 - `migrations/003_funnel_events.sql`: anonymous billing funnel counts.
 - `migrations/004_fingerprint_only.sql`: `documents.storage_key` nullable, for fingerprint-only notarizations.
+- `migrations/005_guest_notarization.sql`: try before sign-up. Ownerless fingerprint-only records with a hashed one-time claim token, a global daily guest cap in `reserve_notarization()`, and `claim_guest_notarization()`. Settings: `GUEST_NOTARIZE_ENABLED` (default true), `GUEST_DAILY_LIMIT` (25), `GUEST_MAX_IN_FLIGHT` (3), `GUEST_PER_IP_PER_DAY` (1), and `TURNSTILE_SECRET_KEY` (optional; when set, guest requests need a valid Turnstile token).
 
 CI applies these files to an in-memory Postgres (PGlite) with a stub `auth` schema and runs the
 quota, duplicate and budget tests against them. It never touches a real database.

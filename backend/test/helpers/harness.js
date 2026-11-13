@@ -28,7 +28,7 @@ export const TEST_ENV = Object.freeze({
   RELAYER_LEASE_WAIT_MS: "2000",
 });
 
-export async function createHarness({ env = {}, chainOptions, kelviq = null, now } = {}) {
+export async function createHarness({ env = {}, chainOptions, kelviq = null, now, turnstile } = {}) {
   const config = loadConfig({ ...TEST_ENV, ...env });
   const pg = await createPgStore();
   const chain = createFakeChain(chainOptions);
@@ -45,7 +45,7 @@ export async function createHarness({ env = {}, chainOptions, kelviq = null, now
   });
   const notarization = createNotarizationService({ store: pg.store, chain, storage, config, log, relayer });
   const billing = createBilling({ config, store: pg.store, kelviq, log, ...(now ? { now } : {}) });
-  const app = createApp({ config, store: pg.store, chain, storage, auth, entitlements, notarization, log, billing });
+  const app = createApp({ config, store: pg.store, chain, storage, auth, entitlements, notarization, log, billing, turnstile });
 
   async function signUp(plan = "free") {
     const user = await pg.createUser(undefined, plan);

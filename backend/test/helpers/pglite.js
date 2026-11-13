@@ -29,5 +29,6 @@ export async function createMigratedDb({ beforeMigrations } = {}) {
   await db.exec(await readFile(`${root}migrations/002_explicit_grants.sql`, "utf8"));
   await db.exec(await readFile(`${root}migrations/003_funnel_events.sql`, "utf8"));
   await db.exec(await readFile(`${root}migrations/004_fingerprint_only.sql`, "utf8"));
+  await db.exec(await readFile(`${root}migrations/005_guest_notarization.sql`, "utf8"));
   return db;
 }

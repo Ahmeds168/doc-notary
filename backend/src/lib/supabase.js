@@ -116,6 +116,11 @@ export function createStore(supabase) {
     },
 
     /** Idempotent: re-indexing the same confirmed operation is a no-op update. */
+    /** Move an unclaimed guest notarization into an account. See claim_guest_notarization(). */
+    async claimGuestNotarization(claimHash, userId) {
+      return unwrap(await supabase.rpc("claim_guest_notarization", { p_claim_hash: claimHash, p_user_id: userId }));
+    },
+
     async upsertDocument(row) {
       return unwrap(await supabase.from("documents").upsert(row, { onConflict: "document_hash" }).select().single());
     },

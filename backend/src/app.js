@@ -20,7 +20,7 @@ export function isOriginAllowed(origin, corsConfig) {
  * Build the Express app from injected dependencies, so tests can run it against mocks
  * (no live chain, R2 or Supabase).
  */
-export function createApp({ config, store, chain, storage, auth, entitlements, notarization, log, billing }) {
+export function createApp({ config, store, chain, storage, auth, entitlements, notarization, log, billing, turnstile }) {
   // Billing is optional: without a Kelviq client, checkout answers 503 and plans stay as stored.
   billing ??= createBilling({ config, store, kelviq: null, log });
   const app = express();
@@ -92,7 +92,7 @@ export function createApp({ config, store, chain, storage, auth, entitlements, n
 
   app.use(
     "/api/documents",
-    createDocumentsRouter({ config, store, chain, storage, auth, entitlements, notarization, log })
+    createDocumentsRouter({ config, store, chain, storage, auth, entitlements, notarization, log, turnstile })
   );
 
   app.use((_req, res) => {

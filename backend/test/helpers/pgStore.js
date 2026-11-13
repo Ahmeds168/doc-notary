@@ -94,6 +94,11 @@ export async function createPgStore() {
 
     getDocumentByHash: guard("getDocumentByHash", (hash) => one("select * from documents where document_hash = $1", [hash])),
 
+    claimGuestNotarization: guard("claimGuestNotarization", async (claimHash, userId) => {
+      const row = await one("select public.claim_guest_notarization($1, $2) as r", [claimHash, userId]);
+      return row.r;
+    }),
+
     upsertDocument: guard("upsertDocument", (row) => {
       const cols = Object.keys(row);
       return one(

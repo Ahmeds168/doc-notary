@@ -6,6 +6,8 @@ import { HttpError } from "../lib/errors.js";
 import { normalizeHash, parseLabel, parsePagination, sanitizeFilename } from "../lib/validation.js";
 import { describeOperation } from "../services/notarization.js";
 import { createCertificateService } from "../services/certificates.js";
+import { createTurnstileVerifier } from "../lib/turnstile.js";
+import { createHash, randomBytes } from "node:crypto";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MIME_RE = /^[\w.+-]+\/[\w.+-]+$/;
@@ -25,7 +27,7 @@ function publicMetadata(doc) {
   return { txHash: doc.tx_hash, blockTimestamp: Number(doc.block_timestamp) };
 }
 
-export function createDocumentsRouter({ config, store, chain, storage, auth, entitlements, notarization, log }) {
+export function createDocumentsRouter({ config, store, chain, storage, auth, entitlements, notarization, log, turnstile }) {
   const router = Router();
   const authed = requireAuth(auth, log);
 
@@ -133,6 +135,105 @@ export function createDocumentsRouter({ config, store, chain, storage, auth, ent
         return res.status(502).json({ error: "The notarization transaction failed.", code: "TX_FAILED", ...body });
       }
       res.status(body.outcome === "confirmed" ? 201 : 202).json(body);
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // ---- Try before sign-up -------------------------------------------------------------------
+  const captcha = turnstile ?? createTurnstileVerifier({ secret: config.guest.turnstileSecret });
+  const guestSuccesses = new Map(); // ip -> timestamps of successful guest notarizations (24h)
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const guestUsedByIp = (ip) => {
+    const t = Date.now();
+    const recent = (guestSuccesses.get(ip) ?? []).filter((at) => t - at < DAY_MS);
+    if (recent.length) guestSuccesses.set(ip, recent);
+    else guestSuccesses.delete(ip);
+    return recent.length;
+  };
+  const sha256Hex = (text) => createHash("sha256").update(text).digest("hex");
+
+  /**
+   * POST /api/documents/guest/notarize-hash   (no account)
+   * JSON: { documentHash, filename?, sizeBytes?, contentType?, turnstileToken? }
+   * One fingerprint-only notarization per visitor (per IP per day, plus a global daily cap and the
+   * relayer budget). No label: labels are public on-chain. Returns the usual operation body plus a
+   * one-time claimToken the browser keeps; signing up and calling /guest/claim moves the record
+   * into the new account. Only the token's hash is stored.
+   */
+  router.post("/guest/notarize-hash", notarizeIpLimiter, async (req, res, next) => {
+    try {
+      if (!config.guest.enabled || config.guest.dailyLimit === 0) {
+        throw new HttpError(403, "GUEST_DISABLED", "Please create a free account to notarize files.");
+      }
+      const documentHash = normalizeHash(req.body?.documentHash);
+      if (!documentHash) throw new HttpError(400, "INVALID_HASH", "documentHash must be a 0x-prefixed SHA-256 hex string.");
+      if (!(await captcha.verify(req.body?.turnstileToken, req.ip))) {
+        throw new HttpError(400, "CAPTCHA_FAILED", "The bot check didn't pass. Please try again.");
+      }
+      if (guestUsedByIp(ipKey(req)) >= config.guest.perIpPerDay) {
+        throw new HttpError(429, "GUEST_LIMIT", "You've used your free try without an account. Create a free account to record more files.");
+      }
+      const size = Number(req.body?.sizeBytes);
+      const contentType = String(req.body?.contentType ?? "");
+
+      let op = await notarization.notarize({
+        user: null,
+        entitlements: { plan: "guest", monthlyNotarizations: config.guest.dailyLimit, maxFileSizeBytes: Number.MAX_SAFE_INTEGER },
+        maxInFlight: config.guest.maxInFlight,
+        label: "",
+        fingerprintOnly: true,
+        documentHash,
+        file: {
+          size: Number.isSafeInteger(size) && size >= 0 ? size : null,
+          contentType: MIME_RE.test(contentType) ? contentType.slice(0, 255) : null,
+          originalFilename: req.body?.filename ? sanitizeFilename(String(req.body.filename)) : null,
+        },
+      });
+
+      const body = describeOperation(op);
+      if (body.outcome === "failed") {
+        return res.status(502).json({ error: "The notarization transaction failed.", code: "TX_FAILED", ...body });
+      }
+
+      // A fresh guest record gets a claim token. (Someone re-submitting a file another visitor
+      // already recorded gets the public result only.)
+      let claimToken = null;
+      if (!op.user_id && !op.guest_claim_hash) {
+        const token = randomBytes(32).toString("hex");
+        try {
+          await store.updateOperation(op.id, { guest_claim_hash: sha256Hex(token) });
+          claimToken = token;
+        } catch (err) {
+          log.warn(`[guest] couldn't save claim token for operation ${op.id}`, err);
+        }
+        const list = guestSuccesses.get(ipKey(req)) ?? [];
+        list.push(Date.now());
+        guestSuccesses.set(ipKey(req), list);
+      }
+
+      res.status(body.outcome === "confirmed" ? 201 : 202).json({
+        ...body,
+        operationId: undefined, // owner-only polling; guests poll the public verify endpoint
+        claimToken,
+        verifyUrl: `${config.publicAppUrl}/verify/${documentHash}`,
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  /** POST /api/documents/guest/claim   (auth required) — JSON: { claimToken } */
+  router.post("/guest/claim", notarizeIpLimiter, authed, async (req, res, next) => {
+    try {
+      const token = typeof req.body?.claimToken === "string" ? req.body.claimToken.trim().toLowerCase() : "";
+      if (!/^[0-9a-f]{64}$/.test(token)) throw new HttpError(400, "INVALID_CLAIM", "Invalid claim token.");
+      const result = await store.claimGuestNotarization(sha256Hex(token), req.user.id).catch((err) => {
+        log.error("[guest] claim failed", err);
+        throw new HttpError(503, "METADATA_UNAVAILABLE", "Couldn't save it to your account right now. Please try again.");
+      });
+      if (!result?.ok) throw new HttpError(404, "CLAIM_NOT_FOUND", "Nothing to claim: it may already be in an account.");
+      res.json({ claimed: true, documentHash: result.documentHash });
     } catch (err) {
       next(err);
     }

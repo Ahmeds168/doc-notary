@@ -220,7 +220,7 @@ export function createNotarizationService({ store, chain, storage, config, log, 
   }
 
   async function resumeExisting(op, user) {
-    if (op.user_id !== user.id) {
+    if ((op.user_id ?? null) !== (user?.id ?? null)) {
       throw new HttpError(409, "ALREADY_NOTARIZED", "This document is already notarized (or being notarized).", {
         documentHash: op.document_hash,
       });
@@ -248,7 +248,8 @@ export function createNotarizationService({ store, chain, storage, config, log, 
    * `fingerprintOnly`: only `documentHash` (computed in the user's browser) is recorded;
    * no file is uploaded or stored, so there is nothing to download later.
    */
-  async function notarize({ user, entitlements, file, label, fingerprintOnly = false, documentHash: givenHash }) {
+  async function notarize({ user, entitlements, file, label, fingerprintOnly = false, documentHash: givenHash, maxInFlight }) {
+    const guest = !user?.id; // try-before-sign-up: no account, fingerprint-only
     const documentHash = fingerprintOnly ? givenHash : hashBuffer(file.buffer);
 
     const existing = await db(() => store.getActiveOperationByHash(documentHash));
@@ -268,10 +269,10 @@ export function createNotarizationService({ store, chain, storage, config, log, 
     // Authoritative, cross-instance checks: duplicate, monthly quota, in-flight cap, daily spend.
     const reservation = await db(() =>
       store.reserveOperation({
-        userId: user.id,
+        userId: guest ? null : user.id,
         documentHash,
         monthlyLimit: entitlements.monthlyNotarizations,
-        maxInFlight: config.relayer.maxInFlightPerUser,
+        maxInFlight: maxInFlight ?? config.relayer.maxInFlightPerUser,
         reservedCostWei: config.relayer.maxTxCostWei,
         dailyBudgetWei: config.relayer.dailyBudgetWei,
         storageKey: fingerprintOnly ? null : keyForHash(documentHash),
@@ -286,8 +287,10 @@ export function createNotarizationService({ store, chain, storage, config, log, 
         case "duplicate":
           return resumeExisting(reservation.operation, user);
         case "quota":
+          if (guest) throw guestLimitReached();
           throw quotaExceeded(entitlements, reservation.used);
         case "in_flight":
+          if (guest) throw new HttpError(429, "GUEST_BUSY", "Free tries are busy right now. Please try again in a minute, or create a free account.");
           throw new HttpError(429, "TOO_MANY_IN_FLIGHT", "You already have notarizations in progress. Wait for them to finish.");
         case "budget":
           throw new HttpError(503, "RELAYER_BUDGET_EXHAUSTED", "Daily notarization capacity has been reached. Please try again tomorrow.");
@@ -392,6 +395,14 @@ export function fileTooLarge(entitlements) {
     "FILE_TOO_LARGE",
     `File exceeds your plan's ${Math.round(entitlements.maxFileSizeBytes / (1024 * 1024))} MB limit.`,
     { maxFileSizeBytes: entitlements.maxFileSizeBytes, plan: entitlements.plan }
+  );
+}
+
+export function guestLimitReached() {
+  return new HttpError(
+    429,
+    "GUEST_LIMIT",
+    "Today's free tries without an account are used up. Create a free account to record your file now."
   );
 }
 

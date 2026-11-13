@@ -6,6 +6,7 @@ Doc Notary is an independent software service based in Pakistan. It is in beta: 
 
 ## How it works
 
+- Try before sign-up: a visitor without an account can record one file's fingerprint (fingerprint-only: hashed in the browser, never uploaded) and get a verify link straight away. Creating a free account afterwards moves that record into the account.
 - A signed-in user uploads a file. The service computes its SHA-256 hash and writes the hash, the block time and an optional public label to a smart contract. The service pays the network fee, so users don't need a crypto wallet.
 - The original file is stored privately (Cloudflare R2) so its owner can download it and a PDF proof certificate later. The filename is never put on-chain.
 - Fingerprint-only option: the hash is computed in the browser and only the hash is sent and recorded. The file never leaves the user's device, any file size works (for example long videos), and the owner keeps the only copy.

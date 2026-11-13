@@ -14,7 +14,7 @@ export const BUSINESS = Object.freeze({
 });
 
 /** Shown as "Last updated" on Terms, Privacy and Refund Policy. */
-export const LEGAL_EFFECTIVE_DATE = "13 November 2026";
+export const LEGAL_EFFECTIVE_DATE = "14 November 2026";
 
 export const REFUND_WINDOW = "14 days";
 
