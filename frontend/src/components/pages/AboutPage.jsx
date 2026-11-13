@@ -9,7 +9,7 @@ export function AboutPage() {
 
       <h2>Who runs it</h2>
       <p>
-        Doc Notary is an independent software service based in {BUSINESS.country}. The legal operator is named in
+        Doc Notary is an independent software service based in {BUSINESS.country}. The terms you agree to when using it are in
         the <a href="/terms">Terms of Service</a>.
       </p>
 

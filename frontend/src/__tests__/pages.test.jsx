@@ -80,7 +80,7 @@ describe("site pages", () => {
   it("legal pages show the last-updated date and the closing note", () => {
     for (const path of ["/terms", "/privacy", "/refund-policy"]) {
       renderAt(path);
-      expect(screen.getByText("Last updated: 4 November 2026")).toBeTruthy();
+      expect(screen.getByText("Last updated: 13 November 2026")).toBeTruthy();
       expect(screen.getByText(/provided in good faith for a small independent service/)).toBeTruthy();
       cleanup();
     }
@@ -126,14 +126,17 @@ describe("footer", () => {
 });
 
 describe("operator details", () => {
-  it("keeps the operator's name off public pages but names them in the Terms", () => {
+  it("keeps any personal name off every page, including the legal ones", () => {
     renderAt("/about");
     expect(document.body.textContent).not.toMatch(/Syed|Sukkur|ahmedalishah/);
     expect(document.body.textContent).toMatch(/independent software service based in Pakistan/);
     cleanup();
     renderAt("/terms");
-    expect(document.body.textContent).toMatch(/Syed Ahmed Ali Shah, trading as Doc Notary/);
-    expect(document.body.textContent).not.toMatch(/Sukkur/);
+    expect(document.body.textContent).toMatch(/Doc Notary, a sole proprietorship based in Pakistan/);
+    expect(document.body.textContent).not.toMatch(/Syed|Sukkur|ahmedalishah/);
+    cleanup();
+    renderAt("/privacy");
+    expect(document.body.textContent).not.toMatch(/Syed|Sukkur|ahmedalishah/);
   });
 });
 
