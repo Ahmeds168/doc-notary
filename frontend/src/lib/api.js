@@ -150,3 +150,13 @@ export async function claimGuestNotarization(claimToken, token) {
   });
   return handleResponse(res);
 }
+
+/** Attach a remembered partner code to the signed-in (new) account. */
+export async function attachReferral(code, token) {
+  const res = await fetch(`${API_BASE_URL}/api/referral/attach`, {
+    method: "POST",
+    headers: { ...authHeaders(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+  });
+  return handleResponse(res);
+}

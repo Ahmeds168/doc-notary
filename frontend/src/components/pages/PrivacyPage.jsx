@@ -42,6 +42,11 @@ export function PrivacyPage() {
         (hashed) form of that code.
       </p>
       <p>
+        <strong>Partner links:</strong> if you arrive through a partner's link (one ending in <code>?ref=</code>), your
+        browser remembers the partner's code for up to 60 days, and if you then create an account we save that code
+        on it, so we can pay the partner when a referred account subscribes. Partners never see your email or files.
+      </p>
+      <p>
         When you verify a file, it is hashed in your browser and only the hash is sent to us. The file itself never
         leaves your device, and verification doesn't need an account.
       </p>

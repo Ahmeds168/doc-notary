@@ -116,6 +116,18 @@ export function createStore(supabase) {
     },
 
     /** Idempotent: re-indexing the same confirmed operation is a no-op update. */
+    /** Attach a referral partner code to a new account. Returns 'ok' | 'unknown' | 'already' | 'too_old'. */
+    async attachReferral(userId, code, maxAgeDays) {
+      return unwrap(await supabase.rpc("attach_referral", { p_user_id: userId, p_code: code, p_max_age_days: maxAgeDays }));
+    },
+
+    /** Record a referred account's first paid conversion (no-op otherwise). */
+    async recordReferralConversion(userId, plan, period) {
+      return unwrap(
+        await supabase.rpc("record_referral_conversion", { p_user_id: userId, p_plan: plan, p_period: period ?? null })
+      );
+    },
+
     /** Move an unclaimed guest notarization into an account. See claim_guest_notarization(). */
     async claimGuestNotarization(claimHash, userId) {
       return unwrap(await supabase.rpc("claim_guest_notarization", { p_claim_hash: claimHash, p_user_id: userId }));

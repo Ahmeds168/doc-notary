@@ -3,6 +3,7 @@ import cors from "cors";
 import { createMcpRouter } from "./mcp.js";
 import { createDocumentsRouter } from "./routes/documents.js";
 import { createBillingRouter, createBillingWebhookHandler } from "./routes/billing.js";
+import { createReferralRouter } from "./routes/referrals.js";
 import { createBilling } from "./services/billing.js";
 import { requireAuth } from "./lib/auth.js";
 import { HttpError } from "./lib/errors.js";
@@ -89,6 +90,7 @@ export function createApp({ config, store, chain, storage, auth, entitlements, n
   app.use("/mcp", createMcpRouter({ config, store, chain, log }));
 
   app.use("/api/billing", createBillingRouter({ auth, billing, log }));
+  app.use("/api/referral", createReferralRouter({ auth, store, log }));
 
   app.use(
     "/api/documents",

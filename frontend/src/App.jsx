@@ -6,7 +6,8 @@ import { AppCard } from "./components/AppCard.jsx";
 import { Ledger } from "./components/Ledger.jsx";
 import { WakingBanner } from "./components/WakingBanner.jsx";
 import { ConfirmBanner } from "./components/ConfirmBanner.jsx";
-import { getStats, getMe, syncBilling, claimGuestNotarization } from "./lib/api.js";
+import { getStats, getMe, syncBilling, claimGuestNotarization, attachReferral } from "./lib/api.js";
+import { captureReferral, readReferral, clearReferral } from "./lib/referral.js";
 import { readGuestClaim, clearGuestClaim } from "./lib/guestClaim.js";
 import { readUpgradeIntent, readCheckoutReturn, clearBillingParams, goToCheckout, billingErrorMessage, trackFunnel } from "./lib/billing.js";
 import { CheckoutBanner } from "./components/CheckoutBanner.jsx";
@@ -112,6 +113,21 @@ function HomePage() {
   }, [token, refreshKey]);
 
   const account = token && accountState.token === token ? accountState.account : null;
+
+  // Partner links (?ref=code): remember the code, then attach it once the visitor has an account.
+  useEffect(() => {
+    captureReferral();
+  }, []);
+  useEffect(() => {
+    if (!token) return;
+    const code = readReferral();
+    if (!code) return;
+    attachReferral(code, token)
+      .then(() => clearReferral()) // attached, already set, too old or unknown: done either way
+      .catch((err) => {
+        if (err.status >= 400 && err.status < 500) clearReferral();
+      });
+  }, [token]);
 
   // After sign-up or sign-in, move a file recorded without an account into this account.
   useEffect(() => {

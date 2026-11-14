@@ -94,6 +94,15 @@ export async function createPgStore() {
 
     getDocumentByHash: guard("getDocumentByHash", (hash) => one("select * from documents where document_hash = $1", [hash])),
 
+    attachReferral: guard("attachReferral", async (userId, code, maxAgeDays) => {
+      const row = await one("select public.attach_referral($1, $2, $3) as r", [userId, code, maxAgeDays]);
+      return row.r;
+    }),
+    recordReferralConversion: guard("recordReferralConversion", async (userId, plan, period) => {
+      const row = await one("select public.record_referral_conversion($1, $2, $3) as r", [userId, plan, period ?? null]);
+      return row.r;
+    }),
+
     claimGuestNotarization: guard("claimGuestNotarization", async (claimHash, userId) => {
       const row = await one("select public.claim_guest_notarization($1, $2) as r", [claimHash, userId]);
       return row.r;

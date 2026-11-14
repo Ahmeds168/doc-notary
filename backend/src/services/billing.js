@@ -42,6 +42,15 @@ export function createBilling({ config, store, kelviq, log, now = () => Date.now
     store.recordFunnelEvent(event, period).catch((err) => log.warn(`[billing] couldn't record ${event}`, err));
   }
 
+  /** Best-effort: credit the partner who referred this account, the first time it pays. */
+  function recordReferral(userId, subscription) {
+    if (!store.recordReferralConversion) return;
+    const period = String(pick(subscription, "chargePeriod") ?? "").toLowerCase() || null;
+    store
+      .recordReferralConversion(userId, "standard", period)
+      .catch((err) => log.warn("[billing] couldn't record referral conversion", err));
+  }
+
   function requireEnabled() {
     if (!enabled) throw new HttpError(503, "BILLING_UNAVAILABLE", "Paid plans aren't available right now.");
   }
@@ -92,13 +101,15 @@ export function createBilling({ config, store, kelviq, log, now = () => Date.now
       }
     }
 
-    const plan = subs.some((s) => subscriptionGrantsPlan(s, planIdentifier, new Date(now()))) ? "standard" : "free";
+    const granting = subs.find((s) => subscriptionGrantsPlan(s, planIdentifier, new Date(now())));
+    const plan = granting ? "standard" : "free";
     const current = profile?.plan ?? "free";
     // Only write when Kelviq says something different, or when Kelviq now owns a paid plan.
     if (plan !== current || (plan === "standard" && profile?.plan_source !== "kelviq")) {
       await store.setUserPlan(userId, plan, "kelviq", userId);
       log.info(`[billing] plan for user changed: ${current} -> ${plan}`);
       if (plan !== current) funnel(plan === "standard" ? "upgraded" : "downgraded");
+      if (plan === "standard" && plan !== current) recordReferral(userId, granting);
     }
     return plan;
   }
