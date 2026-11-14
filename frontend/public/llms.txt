@@ -42,6 +42,7 @@ Doc Notary is an independent software service based in Pakistan. It is in beta: 
 - [Terms of Service](https://www.doc-notary.com/terms)
 - [Privacy Policy](https://www.doc-notary.com/privacy)
 - [Refund Policy](https://www.doc-notary.com/refund-policy)
+- [Partner Programme](https://www.doc-notary.com/partners): rewards for referring paying customers (US$10 per yearly plan, US$3 per monthly plan)
 - Public verify links have the form https://www.doc-notary.com/verify/0x<64-hex-sha256>
 
 ## Contact

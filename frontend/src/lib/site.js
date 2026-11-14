@@ -18,6 +18,15 @@ export const LEGAL_EFFECTIVE_DATE = "14 November 2026";
 
 export const REFUND_WINDOW = "14 days";
 
+/** Partner (affiliate) programme. Change here and the Partners page follows. */
+export const PARTNER = Object.freeze({
+  rewardYearly: "US$10",
+  rewardMonthly: "US$3",
+  minimumPayout: "US$10",
+  cookieDays: 60,
+  payoutMethods: "Payoneer, bank transfer, or Easypaisa / JazzCash in Pakistan",
+});
+
 export const BETA_NOTICE =
   "Doc Notary is in beta. Proofs are currently recorded on the Ethereum Sepolia test network, which may be reset or retired. We plan to move to a production network. When we do, we will re-record the proofs of paying customers on the new network at no extra cost. If Sepolia stops before that, affected paying customers can request a refund for the affected period.";
 
@@ -29,4 +38,5 @@ export const FOOTER_LINKS = Object.freeze([
   { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
   { href: "/refund-policy", label: "Refund Policy" },
+  { href: "/partners", label: "Partners" },
 ]);

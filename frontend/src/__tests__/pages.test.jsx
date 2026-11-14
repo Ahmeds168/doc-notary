@@ -118,6 +118,7 @@ describe("footer", () => {
       ["Terms", "/terms"],
       ["Privacy", "/privacy"],
       ["Refund Policy", "/refund-policy"],
+      ["Partners", "/partners"],
     ]);
     expect(footer.textContent).toContain(
       "© 2026 Doc Notary · Pakistan · support@doc-notary.com"
@@ -158,5 +159,18 @@ describe("pricing page", () => {
     expect(screen.getByRole("link", { name: "Get Standard monthly" }).getAttribute("href")).toBe("/?signup=1&upgrade=monthly");
     expect(screen.getByRole("link", { name: "or pay US$49 yearly" }).getAttribute("href")).toBe("/?signup=1&upgrade=yearly");
     expect(screen.getByText(/added at checkout/)).toBeTruthy();
+  });
+});
+
+describe("Partner programme page", () => {
+  it("states the rewards, the refund-window rule and the disclosure rule", () => {
+    renderAt("/partners");
+    const text = document.body.textContent;
+    expect(text).toMatch(/US\$10 for each referred customer whose first payment is a yearly/);
+    expect(text).toMatch(/US\$3 for each referred customer whose first payment is a monthly/);
+    expect(text).toMatch(/more than 14 days old/);
+    expect(text).toMatch(/Say it's an affiliate link/);
+    expect(text).toMatch(/isn't a legal notarization/);
+    expect(document.title).toBe("Partner Programme — Doc Notary");
   });
 });

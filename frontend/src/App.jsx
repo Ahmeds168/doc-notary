@@ -22,6 +22,7 @@ import { AboutPage } from "./components/pages/AboutPage.jsx";
 import { TermsPage } from "./components/pages/TermsPage.jsx";
 import { PrivacyPage } from "./components/pages/PrivacyPage.jsx";
 import { RefundPage } from "./components/pages/RefundPage.jsx";
+import { PartnersPage } from "./components/pages/PartnersPage.jsx";
 import { NotFoundPage } from "./components/pages/NotFoundPage.jsx";
 import "./styles/tokens.css";
 import "./App.css";
@@ -32,6 +33,7 @@ const PAGES = {
   terms: TermsPage,
   privacy: PrivacyPage,
   refund: RefundPage,
+  partners: PartnersPage,
   notFound: NotFoundPage,
 };
 

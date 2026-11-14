@@ -12,7 +12,8 @@
     { "source": "/:p(contact|contact-us|about-us|team|support|help|impressum|imprint)", "destination": "/about", "permanent": true },
     { "source": "/:p(privacy-policy|privacy-notice)", "destination": "/privacy", "permanent": true },
     { "source": "/:p(legal|tos|terms-of-service|terms-and-conditions|terms-of-use)", "destination": "/terms", "permanent": true },
-    { "source": "/:p(refund|refunds|returns|cancellation-policy)", "destination": "/refund-policy", "permanent": true }
+    { "source": "/:p(refund|refunds|returns|cancellation-policy)", "destination": "/refund-policy", "permanent": true },
+    { "source": "/:p(affiliate|affiliates|referral|referrals|partner|partner-program|partner-programme)", "destination": "/partners", "permanent": true }
   ],
   "rewrites": [
     {

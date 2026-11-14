@@ -31,6 +31,7 @@ export const PAGE_PATHS = Object.freeze({
   "/terms": "terms",
   "/privacy": "privacy",
   "/refund-policy": "refund",
+  "/partners": "partners",
 });
 
 export const PAGE_META = Object.freeze({
@@ -54,6 +55,10 @@ export const PAGE_META = Object.freeze({
   privacy: {
     title: "Privacy Policy — Doc Notary",
     description: "What Doc Notary collects, what becomes public on the blockchain, and how to request deletion.",
+  },
+  partners: {
+    title: "Partner Programme — Doc Notary",
+    description: "Earn a reward for each paying customer you refer to Doc Notary. How it works, what we pay and the rules.",
   },
   refund: {
     title: "Refund Policy — Doc Notary",
