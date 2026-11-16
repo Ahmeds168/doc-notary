@@ -18,6 +18,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/guides/guide.css" />
+  <script>
+    /* "Don't count my visits": open any page once with ?notrack=1 (undo with ?notrack=0). */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(Array.prototype.slice.call(arguments)); };
+    try {
+      var nt = new URLSearchParams(location.search).get("notrack");
+      if (nt === "1") localStorage.setItem("va-notrack", "1");
+      if (nt === "0") localStorage.removeItem("va-notrack");
+    } catch (e) {}
+    window.va("beforeSend", function (ev) { try { return localStorage.getItem("va-notrack") === "1" ? null : ev; } catch (e) { return ev; } });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

@@ -27,6 +27,16 @@
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doc Notary","item":"https://www.doc-notary.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.doc-notary.com/guides"},{"@type":"ListItem","position":3,"name":"How to timestamp a document"}]}
   ]}
   </script>
+  <script>
+    /* "Don't count my visits": open any page once with ?notrack=1 (undo with ?notrack=0). */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(Array.prototype.slice.call(arguments)); };
+    try {
+      var nt = new URLSearchParams(location.search).get("notrack");
+      if (nt === "1") localStorage.setItem("va-notrack", "1");
+      if (nt === "0") localStorage.removeItem("va-notrack");
+    } catch (e) {}
+    window.va("beforeSend", function (ev) { try { return localStorage.getItem("va-notrack") === "1" ? null : ev; } catch (e) { return ev; } });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
