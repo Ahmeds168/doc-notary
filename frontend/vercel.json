@@ -13,7 +13,9 @@
     { "source": "/:p(privacy-policy|privacy-notice)", "destination": "/privacy", "permanent": true },
     { "source": "/:p(legal|tos|terms-of-service|terms-and-conditions|terms-of-use)", "destination": "/terms", "permanent": true },
     { "source": "/:p(refund|refunds|returns|cancellation-policy)", "destination": "/refund-policy", "permanent": true },
-    { "source": "/:p(affiliate|affiliates|referral|referrals|partner|partner-program|partner-programme)", "destination": "/partners", "permanent": true }
+    { "source": "/:p(affiliate|affiliates|referral|referrals|partner|partner-program|partner-programme)", "destination": "/partners", "permanent": true },
+    { "source": "/:p(tools|sha256|sha-256|sha256-checker|checksum|checksum-checker)", "destination": "/tools/sha256-checker", "permanent": true },
+    { "source": "/tools/:p(sha256|sha-256|checksum|checksum-checker)", "destination": "/tools/sha256-checker", "permanent": true }
   ],
   "rewrites": [
     {

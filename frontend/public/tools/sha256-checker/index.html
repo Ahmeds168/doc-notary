@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHA-256 Checksum Checker: Hash a File or Text Online, Free | Doc Notary</title>
+  <meta name="description" content="Free SHA-256 checker. Get the SHA-256 hash of any file or text and compare it with a checksum, right in your browser. Your file is never uploaded." />
+  <link rel="canonical" href="https://www.doc-notary.com/tools/sha256-checker" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Doc Notary" />
+  <meta property="og:url" content="https://www.doc-notary.com/tools/sha256-checker" />
+  <meta property="og:title" content="SHA-256 Checksum Checker: Hash a File or Text, Free" />
+  <meta property="og:description" content="Get a file's SHA-256 hash and compare it with a checksum, in your browser. Nothing is uploaded." />
+  <meta property="og:image" content="https://www.doc-notary.com/tools/og-sha256.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.doc-notary.com/tools/og-sha256.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+  <style>
+    .tool { margin: 8px 0 40px; padding: 22px; border: 1px solid var(--ink-line); border-radius: 16px; background: var(--ink-800); }
+    .tool__tabs { display: flex; gap: 6px; margin: 0 0 16px; padding: 4px; background: var(--ink-900); border: 1px solid var(--ink-line); border-radius: 10px; width: fit-content; }
+    .tool__tab { font: inherit; font-size: 15px; font-weight: 600; padding: 6px 16px; border: 0; border-radius: 7px; background: transparent; color: var(--bone-300); cursor: pointer; }
+    .tool__tab[aria-selected="true"] { background: var(--brass-500); color: var(--ink-900); }
+    .tool__drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 150px; padding: 20px; text-align: center; border: 2px dashed var(--ink-line); border-radius: 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+    .tool__drop:hover, .tool__drop:focus-within, .tool__drop.is-over { border-color: var(--brass-500); background: rgba(184,134,59,0.06); }
+    .tool__drop strong { font-size: 18px; }
+    .tool__drop span { font-size: 15px; color: var(--bone-500); }
+    .tool__drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .tool textarea, .tool input[type="text"] { width: 100%; font-family: var(--font-mono); font-size: 15px; color: var(--bone-100); background: var(--ink-900); border: 1px solid var(--ink-line); border-radius: 10px; padding: 12px; }
+    .tool textarea { min-height: 130px; resize: vertical; font-family: var(--font-body); }
+    .tool textarea:focus, .tool input[type="text"]:focus { outline: 2px solid var(--brass-500); outline-offset: 1px; border-color: transparent; }
+    .tool label.tool__label { display: block; font-size: 14px; font-weight: 600; color: var(--bone-300); margin: 18px 0 6px; }
+    .tool__result { margin-top: 18px; }
+    .tool__hash { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--ink-900); border: 1px solid var(--ink-line); border-radius: 10px; }
+    .tool__hash code { flex: 1; font-family: var(--font-mono); font-size: 15px; color: var(--brass-300); overflow-wrap: anywhere; background: none; border: 0; padding: 0; }
+    .tool__copy { font: inherit; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--brass-700); background: transparent; color: var(--brass-300); cursor: pointer; white-space: nowrap; }
+    .tool__copy:hover { background: rgba(184,134,59,0.12); }
+    .tool__fileinfo { margin: 8px 0 0; font-size: 14px; color: var(--bone-500); overflow-wrap: anywhere; }
+    .tool__status { margin: 10px 0 0; font-size: 16px; font-weight: 600; min-height: 1.5em; }
+    .tool__status.is-match { color: #7fc493; }
+    .tool__status.is-diff { color: #e38b7c; }
+    .tool__status.is-info { color: var(--bone-500); font-weight: 400; }
+    .tool__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .tool__actions .g-btn { font-size: 15px; }
+    .tool__privacy { margin: 16px 0 0; font-size: 14px; color: var(--bone-500); }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"SHA-256 Checksum Checker","url":"https://www.doc-notary.com/tools/sha256-checker","description":"Calculate the SHA-256 hash of a file or text in your browser and compare it with a checksum. Files are not uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Doc Notary","url":"https://www.doc-notary.com/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doc Notary","item":"https://www.doc-notary.com/"},{"@type":"ListItem","position":2,"name":"SHA-256 checker"}]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The hash is calculated by your browser with the Web Crypto API, on your own device. The file never leaves it. Only if you click to look the fingerprint up on Doc Notary is the 64-character fingerprint sent, never the file."}},
+      {"@type":"Question","name":"Why doesn't my text hash match the one from the command line?","acceptedAnswer":{"@type":"Answer","text":"Usually a hidden newline. echo adds a line break to the end of the text, so echo 'hello' | sha256sum hashes 'hello' plus a newline. Use printf '%s' 'hello' | sha256sum, or echo -n, to hash exactly what you typed."}},
+      {"@type":"Question","name":"Does upper or lower case matter when comparing?","acceptedAnswer":{"@type":"Answer","text":"No. A SHA-256 hash is a hexadecimal number, so ABC123 and abc123 are the same value. The checker ignores case and spaces when comparing."}},
+      {"@type":"Question","name":"Is SHA-256 still secure?","acceptedAnswer":{"@type":"Answer","text":"Yes. SHA-256 is part of the US Secure Hash Standard (FIPS 180-4) and no practical way is known to make two different files with the same SHA-256 hash. Older functions such as MD5 and SHA-1 are broken for this purpose."}},
+      {"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"The browser reads the whole file into memory, so files up to about 1 GB work in most browsers. For larger files, use sha256sum, shasum -a 256 or Get-FileHash on your own computer."}}
+    ]}
+  ]}
+  </script>
+  <script>
+    /* "Don't count my visits": open any page once with ?notrack=1 (undo with ?notrack=0). */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(Array.prototype.slice.call(arguments)); };
+    try {
+      var nt = new URLSearchParams(location.search).get("notrack");
+      if (nt === "1") localStorage.setItem("va-notrack", "1");
+      if (nt === "0") localStorage.removeItem("va-notrack");
+    } catch (e) {}
+    window.va("beforeSend", function (ev) { try { return localStorage.getItem("va-notrack") === "1" ? null : ev; } catch (e) { return ev; } });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="g-brand" href="/" aria-label="Doc Notary home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#b8863b" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#b8863b"/></svg>
+        Doc Notary
+      </a>
+      <nav class="g-nav" aria-label="Site">
+        <a href="/">Notarize &amp; verify</a>
+        <a href="/guides">Guides</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="g-article">
+    <p class="g-crumbs"><a href="/">Doc Notary</a> › Free tools</p>
+    <h1>SHA-256 Checksum Checker</h1>
+    <p>Get the SHA-256 hash of a file or a piece of text, and compare it with the checksum you were given. Everything runs in your browser: <strong>your file is never uploaded</strong>.</p>
+
+    <section class="tool" aria-label="SHA-256 checker">
+      <div class="tool__tabs" role="tablist" aria-label="What to hash">
+        <button class="tool__tab" role="tab" id="tab-file" aria-selected="true" aria-controls="panel-file">File</button>
+        <button class="tool__tab" role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" tabindex="-1">Text</button>
+      </div>
+
+      <div id="panel-file" role="tabpanel" aria-labelledby="tab-file">
+        <label class="tool__drop" id="drop">
+          <input type="file" id="file" />
+          <strong>Drop a file here, or tap to choose</strong>
+          <span>Any type, up to about 1 GB. It stays on your device.</span>
+        </label>
+      </div>
+
+      <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <label class="tool__label" for="text" style="margin-top:0">Text to hash (UTF-8, exactly as typed)</label>
+        <textarea id="text" spellcheck="false" placeholder="Type or paste text"></textarea>
+      </div>
+
+      <label class="tool__label" for="expected">Checksum to compare with (optional)</label>
+      <input type="text" id="expected" autocomplete="off" spellcheck="false" placeholder="Paste the SHA-256 hash you were given" />
+
+      <div class="tool__result" id="result" hidden>
+        <label class="tool__label" style="margin-top:0">SHA-256 hash</label>
+        <div class="tool__hash">
+          <code id="hash"></code>
+          <button class="tool__copy" id="copy" type="button">Copy</button>
+        </div>
+        <p class="tool__fileinfo" id="fileinfo"></p>
+      </div>
+      <p class="tool__status is-info" id="status" role="status" aria-live="polite"></p>
+
+      <div class="tool__actions" id="actions" hidden>
+        <a class="g-btn g-btn--ghost" id="lookup" href="/">Has this been notarized? Look it up</a>
+        <a class="g-btn" href="/">Record this fingerprint on the blockchain, free</a>
+      </div>
+
+      <p class="tool__privacy">Calculated with your browser's built-in Web Crypto API. Nothing is sent anywhere unless you click to look the fingerprint up, and even then only the 64-character fingerprint is sent, never the file.</p>
+    </section>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li><strong>Choose the file</strong> (or switch to Text and type). The hash appears straight away.</li>
+      <li><strong>Paste the checksum you were given</strong>, for example from a download page or from the person who sent the file.</li>
+      <li><strong>Read the result.</strong> "Match" means the file is identical, byte for byte, to the one the checksum was made from. "Doesn't match" means at least one byte is different.</li>
+    </ol>
+
+    <h2>What a SHA-256 hash tells you</h2>
+    <p>SHA-256 reads every byte of a file and produces a 64-character fingerprint. It's defined by the US standards body NIST in the Secure Hash Standard (<a href="https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf">FIPS 180-4</a>). The same file always gives the same hash, on any computer and in any program. Change a single byte, even one comma in a contract or one pixel in a photo, and the hash changes completely.</p>
+    <p>That's why software sites publish checksums next to their downloads, and why comparing hashes is the standard way to check that a file hasn't been <a href="/guides/check-if-a-file-has-been-changed">changed or tampered with</a>. A file's name, size and "modified" date can't tell you that, because they can all stay the same while the content changes.</p>
+    <p>A hash proves two files are identical. On its own, it doesn't prove <em>when</em> a file existed. For that, the hash has to be fixed somewhere nobody can backdate, such as a public blockchain. That's what Doc Notary does with the button above: it records the fingerprint, not the file, so you can later prove the file existed in exactly this form on that date. The guide on <a href="/guides/how-to-timestamp-a-document">how to timestamp a document</a> compares this with the other ways of doing it.</p>
+
+    <h2>The same check without a website</h2>
+    <p>Every major operating system can calculate SHA-256 itself. Each command below gives the same hash as this page for the same file:</p>
+    <div class="g-table-wrap">
+      <table>
+        <thead><tr><th>System</th><th>Command</th></tr></thead>
+        <tbody>
+          <tr><td>Windows (PowerShell)</td><td><code>Get-FileHash .\file.pdf</code></td></tr>
+          <tr><td>Windows (Command Prompt)</td><td><code>certutil -hashfile file.pdf SHA256</code></td></tr>
+          <tr><td>macOS</td><td><code>shasum -a 256 file.pdf</code></td></tr>
+          <tr><td>Linux</td><td><code>sha256sum file.pdf</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>PowerShell's <code>Get-FileHash</code> uses SHA-256 unless you ask for another algorithm (<a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft documentation</a>). It prints the hash in capital letters, which is the same value. Case doesn't matter in a hexadecimal number, and this checker ignores it when comparing.</p>
+
+    <h2>Questions</h2>
+    <h3>Is my file uploaded?</h3>
+    <p>No. Your browser calculates the hash on your own device using the Web Crypto API (<a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest">MDN reference</a>). The file never leaves it. If you click "Look it up", only the 64-character fingerprint is sent to Doc Notary.</p>
+    <h3>Why doesn't my text hash match the command line?</h3>
+    <p>Almost always a hidden newline. <code>echo 'hello' | sha256sum</code> hashes "hello" followed by a line break, because <code>echo</code> adds one. To hash exactly what you typed, use <code>printf '%s' 'hello' | sha256sum</code> or <code>echo -n</code>. This page hashes the text exactly as it appears in the box, encoded as UTF-8.</p>
+    <h3>Is SHA-256 still secure?</h3>
+    <p>Yes. No practical way is known to create two different files with the same SHA-256 hash. Older functions such as MD5 and SHA-1 are broken in this respect, so if you're given a choice of checksums, use SHA-256.</p>
+    <h3>Is there a file size limit?</h3>
+    <p>Your browser reads the whole file into memory to hash it, so files up to about 1 GB work in most browsers. For bigger files, use one of the commands above.</p>
+
+    <div class="g-try">
+      <h2>Need to prove when a file existed?</h2>
+      <p>A matching hash shows two files are the same. Doc Notary goes one step further: it records your file's fingerprint on a public blockchain, so anyone can later confirm the file existed, unchanged, on that date. Your file stays on your device, and the first one is free with no account.</p>
+      <a class="g-btn" href="/">Record a fingerprint, free</a>
+    </div>
+
+    <div class="g-related">
+      <h2>Related guides</h2>
+      <ul>
+        <li><a href="/guides/check-if-a-file-has-been-changed">How to check if a file has been changed</a></li>
+        <li><a href="/guides/how-to-timestamp-a-document">How to timestamp a document and prove when it existed</a></li>
+        <li><a href="/guides/how-to-verify-a-timestamp-years-later">How to verify a timestamp years later</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="g-footer">
+    <nav aria-label="Footer">
+      <a href="/guides">Guides</a><a href="/tools/sha256-checker">SHA-256 checker</a><a href="/docs/mcp">MCP server</a><a href="/pricing">Pricing</a><a href="/about">About &amp; Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refund Policy</a>
+    </nav>
+    <p>© 2026 Doc Notary · Pakistan · support@doc-notary.com</p>
+  </footer>
+
+  <script>
+  (function () {
+    var MAX_BYTES = 1024 * 1024 * 1024; // 1 GB
+    var $ = function (id) { return document.getElementById(id); };
+    var tabs = { file: $("tab-file"), text: $("tab-text") };
+    var panels = { file: $("panel-file"), text: $("panel-text") };
+    var mode = "file", current = "", job = 0, textTimer;
+
+    function toHex(buf) {
+      var b = new Uint8Array(buf), s = "";
+      for (var i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, "0");
+      return s;
+    }
+    function normalise(v) { return (v || "").replace(/^\s*sha-?256\s*[:=]?\s*/i, "").replace(/\s+/g, "").toLowerCase(); }
+    function formatSize(n) {
+      if (n < 1024) return n + " bytes";
+      var u = ["KB", "MB", "GB"], i = -1;
+      do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+      return n.toFixed(n < 10 ? 1 : 0) + " " + u[i];
+    }
+    function setStatus(text, kind) { var s = $("status"); s.textContent = text; s.className = "tool__status is-" + kind; }
+
+    function show(hash, info) {
+      current = hash;
+      $("hash").textContent = hash;
+      $("fileinfo").textContent = info || "";
+      $("result").hidden = false;
+      $("actions").hidden = false;
+      $("lookup").href = "/verify/" + hash;
+      $("copy").textContent = "Copy";
+      compare();
+    }
+    function clear() {
+      current = ""; $("result").hidden = true; $("actions").hidden = true; compare();
+    }
+    function compare() {
+      var exp = normalise($("expected").value);
+      if (!current) { setStatus(exp ? "Now choose the file to check." : "", "info"); return; }
+      if (!exp) { setStatus("Paste a checksum above to compare.", "info"); return; }
+      if (!/^[0-9a-f]{64}$/.test(exp)) { setStatus("That doesn't look like a SHA-256 hash: it should be 64 characters, 0-9 and a-f.", "diff"); return; }
+      if (exp === current) setStatus("✓ Match. The file is identical to the one this checksum was made from.", "match");
+      else setStatus("✗ Doesn't match. This file is different from the one the checksum was made from.", "diff");
+    }
+
+    function hashFile(file) {
+      if (!file) return;
+      var my = ++job;
+      if (!(window.crypto && crypto.subtle)) { setStatus("Your browser can't calculate hashes on this page. Try an up-to-date browser.", "diff"); return; }
+      if (file.size > MAX_BYTES) { clear(); setStatus("This file is over 1 GB, which is too big to hash in a browser. Use one of the commands below instead.", "diff"); return; }
+      $("result").hidden = true; $("actions").hidden = true;
+      setStatus("Calculating…", "info");
+      file.arrayBuffer().then(function (buf) { return crypto.subtle.digest("SHA-256", buf); })
+        .then(function (d) { if (my === job) show(toHex(d), file.name + " · " + formatSize(file.size)); })
+        .catch(function () { if (my === job) { clear(); setStatus("The file couldn't be read. It may be too big for this browser.", "diff"); } });
+    }
+    function hashText() {
+      var t = $("text").value, my = ++job;
+      if (!t) { clear(); return; }
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (d) {
+        if (my === job) show(toHex(d), new TextEncoder().encode(t).length + " bytes of UTF-8 text");
+      });
+    }
+
+    function select(next) {
+      mode = next;
+      ["file", "text"].forEach(function (k) {
+        var on = k === next;
+        tabs[k].setAttribute("aria-selected", on ? "true" : "false");
+        tabs[k].tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      job++; clear();
+      if (next === "text") { hashText(); $("text").focus(); }
+      else if ($("file").files[0]) hashFile($("file").files[0]);
+    }
+    tabs.file.addEventListener("click", function () { select("file"); });
+    tabs.text.addEventListener("click", function () { select("text"); });
+    document.querySelector(".tool__tabs").addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var n = mode === "file" ? "text" : "file"; select(n); tabs[n].focus(); }
+    });
+
+    $("file").addEventListener("change", function () { hashFile(this.files[0]); });
+    var drop = $("drop");
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("is-over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove("is-over"); }); });
+    drop.addEventListener("drop", function (e) { e.preventDefault(); var f = e.dataTransfer.files[0]; if (f) hashFile(f); });
+
+    $("text").addEventListener("input", function () { clearTimeout(textTimer); textTimer = setTimeout(hashText, 120); });
+    $("expected").addEventListener("input", compare);
+
+    $("copy").addEventListener("click", function () {
+      var btn = this;
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(current).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents($("hash")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); done(); }
+    });
+  })();
+  </script>
+</body>
+</html>
