@@ -1,0 +1,11 @@
+{
+  "appId": "com.ahmedalishah.docnotary",
+  "appName": "Doc Notary",
+  "webDir": "www",
+  "server": {
+    "url": "https://doc-notary.com",
+    "allowNavigation": ["doc-notary.com","*.doc-notary.com","*.supabase.co"],
+    "androidScheme": "https"
+  },
+  "android": { "backgroundColor": "#0f172a" }
+}
