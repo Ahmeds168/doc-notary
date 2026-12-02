@@ -7,6 +7,7 @@ import { sha256Hex, truncateHash, formatTimestamp } from "../lib/hash.js";
 import { CertificateButton } from "./CertificateButton.jsx";
 import { useNetwork, explorerTxUrl } from "../lib/useNetwork.js";
 import "./Panel.css";
+import { alertEvent } from "../visitAlert.js";
 
 const MAX_LABEL_LENGTH = 64;
 const POLL_INTERVAL_MS = 5000;
@@ -101,6 +102,7 @@ export function NotarizePanel({ session, account, onNotarized }) {
           )
         : await notarizeFile(file, { token, label: publicLabel });
       settle(data);
+      alertEvent("Notarized a file", fingerprintOnly ? "Signed-in user · fingerprint only" : "Signed-in user · file uploaded");
       if (data.outcome === "pending" || data.outcome === "uncertain") poll(data.operationId);
     } catch (err) {
       if (err.status === 409) {
@@ -109,6 +111,7 @@ export function NotarizePanel({ session, account, onNotarized }) {
         setStatus("conflict");
         return;
       }
+      if (err.status === 402) alertEvent("Hit the free plan limit", "Tried to notarize past the free limit");
       setError(
         err.status === 402
           ? `${err.message} Upgrade to Standard for 25 a month.`

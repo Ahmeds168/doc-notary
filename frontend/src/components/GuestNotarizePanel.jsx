@@ -8,6 +8,7 @@ import { sha256Hex, truncateHash, formatTimestamp } from "../lib/hash.js";
 import { saveGuestClaim } from "../lib/guestClaim.js";
 import { useNetwork, explorerTxUrl } from "../lib/useNetwork.js";
 import "./Panel.css";
+import { alertEvent } from "../visitAlert.js";
 
 const POLL_INTERVAL_MS = 5000;
 const MAX_POLLS = 36; // ~3 minutes
@@ -87,6 +88,7 @@ export function GuestNotarizePanel({ onWantAccount }) {
       });
       if (data.claimToken) saveGuestClaim({ claimToken: data.claimToken, documentHash: data.documentHash });
       setResult(data);
+      alertEvent("Notarized a file", "Guest (no account)");
       if (data.outcome === "confirmed") setStatus("done");
       else {
         setStatus("pending");

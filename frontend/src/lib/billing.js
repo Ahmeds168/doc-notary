@@ -1,13 +1,22 @@
 import { track } from "@vercel/analytics";
+import { alertEvent } from "../visitAlert.js";
 import { startCheckout, openBillingPortal } from "./api.js";
 
 /** Anonymous funnel events in Vercel Web Analytics (no ids or emails). Never throws. */
+const FUNNEL_ALERTS = {
+  pricing_cta: (d) => [`Clicked upgrade (${d?.period || "plan"})`, d?.signed_in === "yes" ? "Signed in" : "Not signed in yet"],
+  checkout_redirect: (d) => [`Went to checkout (${d?.period || "plan"})`, ""],
+  checkout_return: (d) => [d?.result === "upgraded" ? "Upgraded to Standard" : "Came back from checkout", d?.result || ""],
+};
+
 export function trackFunnel(name, data) {
   try {
     track(name, data);
   } catch {
     /* analytics must never break billing */
   }
+  const alert = FUNNEL_ALERTS[name];
+  if (alert) alertEvent(...alert(data));
 }
 
 export const PERIODS = Object.freeze(["monthly", "yearly"]);

@@ -3,6 +3,7 @@ import { Turnstile } from "@marsidev/react-turnstile";
 import { supabase } from "../lib/supabase.js";
 import "./Panel.css";
 import "./AuthPanel.css";
+import { alertEvent } from "../visitAlert.js";
 
 const CAPTCHA_MESSAGES = {
   failed: "We couldn't load the human check. Check your connection or turn off content blockers for this site, then reload the page.",
@@ -69,6 +70,7 @@ export function AuthPanel({ reason, initialMode = "signin" }) {
       setStatus("idle");
       return;
     }
+    alertEvent(mode === "signup" ? "New sign-up" : "Signed in", mode === "signup" && !data?.session ? "Confirmation email sent" : "");
     // With email confirmation enabled, sign-up returns no session until the link is clicked.
     setStatus(mode === "signup" && !data?.session ? "sent" : "idle");
   };

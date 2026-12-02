@@ -16,12 +16,14 @@ function device(ua) {
   return 'Unknown device';
 }
 
-async function notifyVisit({ site, origin, path, ref, headers }) {
+async function notifyVisit({ site, origin, path, ref, headers, event, detail }) {
   const ua = headers.get('user-agent') || '';
   if (!ua || BOTS.test(ua)) return 'bot';
   const cc = headers.get('x-vercel-ip-country') || '';
   const city = decodeURIComponent(headers.get('x-vercel-ip-city') || '');
   const cleanPath = String(path || '/').slice(0, 200);
+  const ev = String(event || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const det = String(detail || '').replace(/\s+/g, ' ').trim().slice(0, 200);
   let from = 'direct';
   try { if (ref) from = new URL(ref).hostname.replace(/^www\./, ''); } catch {}
   if (from && origin && from === new URL(origin).hostname.replace(/^www\./, '')) from = 'direct';
@@ -31,9 +33,9 @@ async function notifyVisit({ site, origin, path, ref, headers }) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       topic: TOPIC,
-      title: `${flag(cc)} ${site} visitor`,
-      message: `${cleanPath}\nFrom: ${from} · ${device(ua)} · ${where}`,
-      tags: ['eyes'],
+      title: ev ? `${flag(cc)} ${site}: ${ev}` : `${flag(cc)} ${site} visitor`,
+      message: (det ? det + '\n' : '') + `${ev ? 'Page: ' : ''}${cleanPath}\nFrom: ${from} · ${device(ua)} · ${where}`,
+      tags: [ev ? 'point_right' : 'eyes'],
       click: origin + cleanPath,
     }),
   });
@@ -45,7 +47,7 @@ export async function POST(request) {
   try { data = await request.json(); } catch {}
   const origin = new URL(request.url).origin;
   try {
-    await notifyVisit({ site: 'Doc Notary', origin, path: data.path, ref: data.ref, headers: request.headers });
+    await notifyVisit({ site: 'Doc Notary', origin, path: data.path, ref: data.ref, headers: request.headers, event: data.event, detail: data.detail });
   } catch {}
   return new Response(null, { status: 204 });
 }

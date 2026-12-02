@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { fetchCertificate, certificateFilename } from "../lib/api.js";
 import "./CertificateButton.css";
+import { alertEvent } from "../visitAlert.js";
 
 const ERRORS = {
   401: "Your session has expired. Sign in again to download the certificate.",
@@ -30,6 +31,7 @@ export function CertificateButton({ hash, token, className = "", label = "Downlo
     setError(null);
     try {
       const blob = await fetchCertificate(hash, token);
+      alertEvent("Downloaded a proof certificate");
       saveBlob(blob, certificateFilename(hash));
       setState("idle");
     } catch (err) {

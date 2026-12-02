@@ -6,6 +6,7 @@ import { verifyHash } from "../lib/api.js";
 import { sha256Hex, normalizeHash, truncateHash, truncateAddress, formatTimestamp } from "../lib/hash.js";
 import { useNetwork, explorerTxUrl, explorerAddressUrl } from "../lib/useNetwork.js";
 import "./Panel.css";
+import { alertEvent } from "../visitAlert.js";
 
 const METADATA_NOTES = {
   unavailable: "The on-chain proof above is complete. Extra details (transaction link) are temporarily unavailable.",
@@ -47,6 +48,7 @@ export function VerifyPanel({ initialHash = null, invalidLink = null }) {
       setStatus("checking");
       const data = await verifyHash(hash);
       setResult(data);
+      alertEvent("Verified a file", data.verified ? "Match found on the blockchain" : "No record found");
       setStatus(data.verified ? "verified" : "notfound");
     } catch (err) {
       setError(err.message || "Verification failed. Check the backend is reachable and try again.");
