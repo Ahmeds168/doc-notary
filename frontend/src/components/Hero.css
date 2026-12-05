@@ -48,7 +48,8 @@
     text-align: left;
   }
   .hero__seal {
-    justify-self: start;
+    justify-self: stretch;
     order: -1;
+    margin: -24px -24px -8px;
   }
 }

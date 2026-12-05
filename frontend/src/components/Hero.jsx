@@ -1,4 +1,4 @@
-import { Seal } from "./Seal.jsx";
+import { CoinHero } from "./CoinHero.jsx";
 import "./Hero.css";
 
 export function Hero({ totalNotarized }) {
@@ -21,7 +21,7 @@ export function Hero({ totalNotarized }) {
         )}
       </div>
       <div className="hero__seal">
-        <Seal state="idle" size={220} />
+        <CoinHero />
       </div>
     </section>
   );
