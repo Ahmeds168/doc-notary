@@ -36,6 +36,7 @@ Doc Notary is an independent software service based in Pakistan. It is in beta: 
 - [How to check if a file has been changed](https://www.doc-notary.com/guides/check-if-a-file-has-been-changed): comparing SHA-256 fingerprints on Windows, Mac, Linux or in the browser
 - [How to verify a timestamp years later (and what to keep)](https://www.doc-notary.com/guides/how-to-verify-a-timestamp-years-later): the three things to store and how to check a blockchain proof with a block explorer
 - [Is a blockchain timestamp valid evidence?](https://www.doc-notary.com/guides/is-a-blockchain-timestamp-valid-evidence): what it proves, how the EU, US and France treat it, how to strengthen it
+- [Can a blockchain timestamp protect an invention?](https://www.doc-notary.com/guides/can-a-blockchain-timestamp-protect-an-invention): what a timestamp does for inventors, what only a patent filing can do (US, EU, Pakistan)
 - [SHA-256 checksum checker](https://www.doc-notary.com/tools/sha256-checker): free tool to hash a file or text in the browser (nothing uploaded) and compare it with a checksum
 - [MCP server docs](https://www.doc-notary.com/docs/mcp): connect Claude or ChatGPT to a free, read-only verify_fingerprint tool (no sign-in)
 - [Pricing](https://www.doc-notary.com/pricing)
