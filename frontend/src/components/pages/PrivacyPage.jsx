@@ -14,7 +14,9 @@ export function PrivacyPage() {
       <ul>
         <li>
           <strong>Account details:</strong> your email address and password, handled by Supabase Auth. Passwords are
-          stored by Supabase in hashed form; we never see them.
+          stored by Supabase in hashed form; we never see them. If you choose "Continue with Google", Google
+          confirms who you are and shares your name, email address and profile picture with us; we don't get your
+          Google password or access to anything else in your Google account.
         </li>
         <li>
           <strong>Files you notarize:</strong> stored privately in Cloudflare R2 so that you can download them and
@@ -72,6 +74,9 @@ export function PrivacyPage() {
       <ul>
         <li>
           <strong>Supabase:</strong> accounts, sign-in and our database.
+        </li>
+        <li>
+          <strong>Google:</strong> "Continue with Google" sign-in, only if you choose it.
         </li>
         <li>
           <strong>Cloudflare:</strong> R2 file storage, and Turnstile, which checks in your browser that sign-ins and

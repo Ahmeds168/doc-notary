@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabase.js";
+import { noteGoogleSignIn } from "./googleSignIn.js";
 
 /** Current Supabase session (or null). `ready` is false until the stored session is loaded. */
 export function useSession() {
@@ -14,7 +15,10 @@ export function useSession() {
       setSession(data.session);
       setReady(true);
     });
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    const { data } = supabase.auth.onAuthStateChange((event, next) => {
+      setSession(next);
+      if (event === "SIGNED_IN") noteGoogleSignIn(next);
+    });
     return () => {
       active = false;
       data.subscription.unsubscribe();

@@ -59,3 +59,52 @@
 .auth-panel__consent a {
   color: var(--brass-300);
 }
+
+/* "Continue with Google": light button with the Google mark, per Google's sign-in branding. */
+.auth-panel__google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #dadce0;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #1f1f1f;
+  font: 500 0.92rem/1.2 "Roboto", "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.auth-panel__google:hover:not(:disabled) {
+  background: #f8f9fa;
+}
+
+.auth-panel__google:focus-visible {
+  outline: 2px solid var(--brass-500);
+  outline-offset: 2px;
+}
+
+.auth-panel__google:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-panel__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--bone-500);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.auth-panel__divider::before,
+.auth-panel__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ink-line);
+}
