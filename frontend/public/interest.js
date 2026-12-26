@@ -1,12 +1,14 @@
 /*
  * Doc Notary interest tracker (same idea as the portfolio's InterestTracker).
- * Runs on every page: counts which pages this browser has read, and remembers a ?for= link
- * (?for=all or ?for=none clears it). Everything stays in this browser's localStorage under
- * "dn_interest"; nothing is sent anywhere. The home page reads it to pick which examples and
+ * Runs on every page, but only after the visitor agreed on the home page ("dn_consent" = "yes"):
+ * counts which pages this browser has read, and remembers a ?for= link (?for=all or ?for=none
+ * clears it). Everything stays in this browser's localStorage under "dn_interest"; nothing is
+ * sent anywhere. Without consent it stores nothing (a ?for= link still works for that one view). The home page reads it to pick which examples and
  * guide to show first (src/lib/personalize.js).
  */
 (function () {
   try {
+    if (localStorage.getItem("dn_consent") !== "yes") return;
     var KEY = "dn_interest";
     var state = {};
     try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { state = {}; }

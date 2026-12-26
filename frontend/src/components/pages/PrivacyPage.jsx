@@ -107,6 +107,13 @@ export function PrivacyPage() {
         for 30 days). Cloudflare Turnstile runs a check in your browser when you sign in, sign up or try it without
         an account.
       </p>
+      <p id="personalisation">
+        <strong>Personalisation:</strong> the home page can show the examples and guides most relevant to you. It
+        asks first. If you choose what you're here for or say yes, your browser keeps your answer and a count of
+        which Doc Notary pages you've read in local storage, so the page keeps fitting. This never leaves your
+        device and isn't sent to us. If you say no, nothing is kept except your "no". To change your answer, use
+        "Personalisation" in the footer. We only see an anonymous count of which version of the page was shown.
+      </p>
 
       <h2>How long we keep data</h2>
       <p>

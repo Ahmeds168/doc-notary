@@ -1,50 +1,147 @@
 {
-  "_about": "Home page personalisation. Each segment: 'for' values that pin it from a ?for= link, 'paths' whose visits count towards it (a path ending in '-' matches as a prefix), the hero sub-line, which Examples to show first (by their 'who'), and one guide to suggest. Visitors with no pin and no matching visits see the usual page.",
+  "_about": "Home page personalisation. Each segment: 'for' values that pin it from a ?for= link, 'paths' whose visits count towards it (a path ending in '-' matches as a prefix), the hero sub-line, which Examples to show first (by their 'who'), and one guide to suggest. Visitors with no pin and no matching visits see the usual page. 'chip' is the visitor's choice in the consent card (ConsentCard.jsx); nothing is remembered until they agree.",
   "segments": [
     {
       "id": "inventors",
-      "for": ["inventors", "inventor", "invention", "patents", "patent"],
-      "paths": ["/guides/can-a-blockchain-timestamp-protect-an-invention"],
+      "for": [
+        "inventors",
+        "inventor",
+        "invention",
+        "patents",
+        "patent"
+      ],
+      "paths": [
+        "/guides/can-a-blockchain-timestamp-protect-an-invention"
+      ],
       "label": "inventors",
       "heroSub": "Keep a dated, tamper-evident log of your invention notes, drawings and prototypes. Only the file's fingerprint goes on a public blockchain, so nothing about your idea is made public, and anyone can later check the file existed, unchanged, by that date.",
-      "examples": ["Researcher", "Freelance designer"],
-      "guide": { "href": "/guides/can-a-blockchain-timestamp-protect-an-invention", "title": "Can a blockchain timestamp protect an invention?" }
+      "examples": [
+        "Researcher",
+        "Freelance designer"
+      ],
+      "guide": {
+        "href": "/guides/can-a-blockchain-timestamp-protect-an-invention",
+        "title": "Can a blockchain timestamp protect an invention?"
+      },
+      "chip": "Protecting an invention"
     },
     {
       "id": "legal",
-      "for": ["legal", "law", "lawyers", "business", "contracts", "contract", "evidence"],
-      "paths": ["/guides/is-a-blockchain-timestamp-valid-evidence", "/guides/how-to-verify-a-timestamp-years-later"],
+      "for": [
+        "legal",
+        "law",
+        "lawyers",
+        "business",
+        "contracts",
+        "contract",
+        "evidence"
+      ],
+      "paths": [
+        "/guides/is-a-blockchain-timestamp-valid-evidence",
+        "/guides/how-to-verify-a-timestamp-years-later"
+      ],
       "label": "contracts and evidence",
       "heroSub": "Record the signed version of a contract, report or agreement the day it's final. Its fingerprint is sealed on a public blockchain, so if a different version appears later, anyone can check which one existed first.",
-      "examples": ["Small business", "Eyewitness"],
-      "guide": { "href": "/guides/is-a-blockchain-timestamp-valid-evidence", "title": "Is a blockchain timestamp valid evidence?" }
+      "examples": [
+        "Small business",
+        "Eyewitness"
+      ],
+      "guide": {
+        "href": "/guides/is-a-blockchain-timestamp-valid-evidence",
+        "title": "Is a blockchain timestamp valid evidence?"
+      },
+      "chip": "Contracts and evidence"
     },
     {
       "id": "research",
-      "for": ["research", "researchers", "researcher", "academic", "academics", "students", "student", "thesis"],
+      "for": [
+        "research",
+        "researchers",
+        "researcher",
+        "academic",
+        "academics",
+        "students",
+        "student",
+        "thesis"
+      ],
       "paths": [],
       "label": "researchers and students",
       "heroSub": "Record your manuscript, dataset or thesis draft the day you finish it. We seal its fingerprint on a public blockchain, so anyone can later check it existed, unchanged, by that date, and the file never leaves your device.",
-      "examples": ["Researcher", "Student"],
-      "guide": { "href": "/guides/how-to-verify-a-timestamp-years-later", "title": "How to verify a timestamp years later" }
+      "examples": [
+        "Researcher",
+        "Student"
+      ],
+      "guide": {
+        "href": "/guides/how-to-verify-a-timestamp-years-later",
+        "title": "How to verify a timestamp years later"
+      },
+      "chip": "Research or study"
     },
     {
       "id": "creators",
-      "for": ["creators", "creator", "designers", "designer", "photographers", "photo", "video", "artists", "writers", "freelancers"],
-      "paths": ["/guides/how-to-timestamp-a-document"],
+      "for": [
+        "creators",
+        "creator",
+        "designers",
+        "designer",
+        "photographers",
+        "photo",
+        "video",
+        "artists",
+        "writers",
+        "freelancers"
+      ],
+      "paths": [
+        "/guides/how-to-timestamp-a-document"
+      ],
       "label": "creators and freelancers",
       "heroSub": "Fingerprint your designs, photos, videos and drafts before you share them. If someone later claims your work as theirs, your record shows that exact file existed first, and the file itself never leaves your device.",
-      "examples": ["Freelance designer", "Eyewitness", "Tutor"],
-      "guide": { "href": "/guides/how-to-timestamp-a-document", "title": "How to timestamp a document" }
+      "examples": [
+        "Freelance designer",
+        "Eyewitness",
+        "Tutor"
+      ],
+      "guide": {
+        "href": "/guides/how-to-timestamp-a-document",
+        "title": "How to timestamp a document"
+      },
+      "chip": "My creative work"
     },
     {
       "id": "developers",
-      "for": ["developers", "developer", "dev", "devs", "api", "mcp", "ai", "agents"],
-      "paths": ["/docs/mcp", "/tools/sha256-checker", "/guides/check-if-a-file-has-been-changed"],
+      "for": [
+        "developers",
+        "developer",
+        "dev",
+        "devs",
+        "api",
+        "mcp",
+        "ai",
+        "agents"
+      ],
+      "paths": [
+        "/docs/mcp",
+        "/tools/sha256-checker",
+        "/guides/check-if-a-file-has-been-changed"
+      ],
       "label": "developers",
       "heroSub": "Every proof is a SHA-256 fingerprint on a public chain that you can check yourself: in the browser, with sha256sum, or from Claude and ChatGPT through our read-only MCP server.",
-      "examples": ["Small business", "Researcher"],
-      "guide": { "href": "/docs/mcp", "title": "Connect the Doc Notary MCP server" }
+      "examples": [
+        "Small business",
+        "Researcher"
+      ],
+      "guide": {
+        "href": "/docs/mcp",
+        "title": "Connect the Doc Notary MCP server"
+      },
+      "chip": "Developer tools"
     }
+  ],
+  "chipOrder": [
+    "legal",
+    "research",
+    "creators",
+    "inventors",
+    "developers"
   ]
 }

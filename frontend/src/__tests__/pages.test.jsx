@@ -80,7 +80,7 @@ describe("site pages", () => {
   it("legal pages show the last-updated date and the closing note", () => {
     for (const path of ["/terms", "/privacy", "/refund-policy"]) {
       renderAt(path);
-      expect(screen.getByText("Last updated: 14 November 2026")).toBeTruthy();
+      expect(screen.getByText("Last updated: 26 December 2026")).toBeTruthy();
       expect(screen.getByText(/provided in good faith for a small independent service/)).toBeTruthy();
       cleanup();
     }
@@ -120,6 +120,7 @@ describe("footer", () => {
       ["Privacy", "/privacy"],
       ["Refund Policy", "/refund-policy"],
       ["Partners", "/partners"],
+      ["Personalisation", "/?personalise=1"],
     ]);
     expect(footer.textContent).toContain(
       "© 2026 Doc Notary · Pakistan · support@doc-notary.com"
