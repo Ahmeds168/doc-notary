@@ -61,7 +61,7 @@ export const EXAMPLES = [
   },
 ];
 
-export function Examples() {
+export function Examples({ items = EXAMPLES }) {
   return (
     <section className="examples" aria-labelledby="examples-heading">
       <p className="examples__eyebrow">WHEN IT MATTERS</p>
@@ -72,7 +72,7 @@ export function Examples() {
         Illustrative stories, not real customers, showing when a timestamp helps and what it can and can't prove.
       </p>
       <ul className="examples__grid">
-        {EXAMPLES.map((ex) => (
+        {items.map((ex) => (
           <li key={ex.title} className="examples__card">
             <p className="examples__who">{ex.who}</p>
             <h3 className="examples__title">{ex.title}</h3>

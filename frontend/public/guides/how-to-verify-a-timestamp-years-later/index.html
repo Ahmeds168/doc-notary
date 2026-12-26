@@ -37,6 +37,7 @@
     } catch (e) {}
     window.va("beforeSend", function (ev) { try { return localStorage.getItem("va-notrack") === "1" ? null : ev; } catch (e) { return ev; } });
   </script>
+  <script src="/interest.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

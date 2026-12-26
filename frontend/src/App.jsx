@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header.jsx";
 import { Hero } from "./components/Hero.jsx";
-import { Examples } from "./components/Examples.jsx";
+import { Examples, EXAMPLES } from "./components/Examples.jsx";
+import { usePersonalisation } from "./lib/usePersonalisation.js";
+import { orderExamples } from "./lib/personalize.js";
 import { AppCard } from "./components/AppCard.jsx";
 import { Ledger } from "./components/Ledger.jsx";
 import { WakingBanner } from "./components/WakingBanner.jsx";
@@ -64,6 +66,7 @@ function PageShell({ children }) {
 }
 
 function HomePage() {
+  const { picked, resetPicked } = usePersonalisation();
   const { session } = useSession();
   const [totalNotarized, setTotalNotarized] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -193,7 +196,7 @@ function HomePage() {
         <CheckoutBanner state={billingNotice} error={billingError} onDismiss={() => setBillingNotice(null)} />
       )}
       {isWaking && <WakingBanner />}
-      <Hero totalNotarized={totalNotarized} />
+      <Hero totalNotarized={totalNotarized} picked={picked} onReset={resetPicked} />
       <AppCard
         session={session}
         account={account}
@@ -204,7 +207,7 @@ function HomePage() {
       <section className="app-card ledger-section">
         <Ledger session={session} account={account} refreshKey={refreshKey} />
       </section>
-      <Examples />
+      <Examples items={orderExamples(EXAMPLES, picked)} />
       <Footer />
     </div>
   );
